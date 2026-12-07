@@ -63,6 +63,7 @@
                     <h1 id="titulo" class="text-4xl sm:text-5xl font-extrabold text-blue-800 tracking-tight text-shadow">Mundial PcLiga</h1>
                     <p id="subtitulo" class="text-xl text-gray-600 mt-2"></p>
                     <p id="estado-torneo" class="text-sm text-gray-500 mt-2"></p>
+                    <p id="formato-desc" class="text-sm text-gray-500 mt-1 max-w-xl mx-auto"></p>
                 </div>
             </div>
             <div id="campeon" class="hidden mt-5"></div>
@@ -132,12 +133,12 @@
             </section>
 
             <section class="lg:col-span-3 bg-white p-6 rounded-xl shadow-2xl h-fit" id="results-section">
-                <h2 class="text-2xl text-center font-bold mb-4 text-gray-800 border-b pb-2">Resultados</h2>
+                <h2 id="results-title" class="text-2xl text-center font-bold mb-4 text-gray-800 border-b pb-2">Resultados</h2>
 
                 <div id="jornada-controls" class="flex justify-between items-center mb-4">
-                    <button id="prev-btn" onclick="changeJornada(1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">&larr; Anterior</button>
-                    <span id="current-jornada-title" class="text-sm font-bold text-gray-700 text-center"></span>
-                    <button id="next-btn" onclick="changeJornada(-1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">Siguiente &rarr;</button>
+                    <button id="prev-btn" onclick="changeJornada(1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0">&larr; Anterior</button>
+                    <span id="current-jornada-title" class="text-sm font-bold text-gray-700 text-center px-2"></span>
+                    <button id="next-btn" onclick="changeJornada(-1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0">Siguiente &rarr;</button>
                 </div>
 
                 <div id="match-results-list" class="columns-1 gap-4 md:columns-[20rem]">
@@ -7812,7 +7813,8 @@
    "is_scheduled": false
   }
  ],
- "generado": "03/12/2026 08:37"
+ "calendario": [],
+ "generado": "07/12/2026 12:37"
 }</script>
     <script>
         // ===================================================================
@@ -7825,9 +7827,12 @@
         const FMT = ED.formato || {};
         const SELECCIONES = DATA.selecciones || [];
         const PARTIDOS = DATA.partidos || [];
+        const CALENDARIO = DATA.calendario || [];   // fixture de selecciones: {jornada, fecha, local, visit}
         const J_GRUPOS = FMT.jornadas_grupos || 6;
         const FASES = FMT.fases || {};
         const NOMBRES_J = FMT.nombres_jornadas || {};
+        const HAY_CUADRO = Array.isArray(FMT.cuadro) && FMT.cuadro.length > 0;   // ¿la edición tiene fase final?
+        const PLANTEL_FIJO = SELECCIONES.some(s => s.clubes.some(c => c.r));     // planteles con titulares/suplentes
 
         const ZONA_ESTILOS = {
             directo:   { fila: 'rank-1-8',     punto: 'bg-teal-500' },
@@ -7860,9 +7865,19 @@
         // Estado general del torneo
         const jornadasJugadas = [...new Set(PARTIDOS.filter(jugado).map(m => m.jornada))].sort((a, b) => a - b);
         const ULTIMA_JUGADA = jornadasJugadas.length ? jornadasJugadas[jornadasJugadas.length - 1] : 0;
-        const PROXIMA = [...new Set(PARTIDOS.filter(m => !jugado(m)).map(m => m.jornada))].filter(j => j > ULTIMA_JUGADA).sort((a, b) => a - b)[0] || null;
+        const PROXIMA = [...new Set([...PARTIDOS.filter(m => !jugado(m)).map(m => m.jornada), ...CALENDARIO.map(c => c.jornada)])]
+            .filter(j => j > ULTIMA_JUGADA).sort((a, b) => a - b)[0] || null;
         const HAY_GRUPOS = PARTIDOS.some(m => jugado(m) && m.jornada <= J_GRUPOS);
         const nombreJornada = j => NOMBRES_J[j] || `Jornada ${j}`;
+
+        // Fecha de una jornada según el calendario: '2026-12-12' -> 'sáb 12 dic'
+        function fechaJornada(j) {
+            const iso = (CALENDARIO.find(c => c.jornada === j && c.fecha) || {}).fecha;
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+            if (!m) return iso || '';
+            return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+        }
+        const jornadaConFecha = j => nombreJornada(j) + (fechaJornada(j) ? ` · ${fechaJornada(j)}` : '');
 
         // ===================================================================
         // CÁLCULOS
@@ -8014,6 +8029,11 @@
         }
 
         function renderBracket(clasif) {
+            if (!HAY_CUADRO) {
+                // Edición sin fase final configurada: se oculta el cuadro; el podio sale de edicion.json.
+                document.getElementById('bracket-section').classList.add('hidden');
+                return { campeon: ED.palmares?.campeon || null, subcampeon: ED.palmares?.subcampeon || null, tercero: ED.palmares?.tercero || null };
+            }
             const grid = document.getElementById('bracket-grid');
             grid.innerHTML = '';
             const llaves = FMT.llaves_repesca || {};
@@ -8082,11 +8102,14 @@
             }
 
             let estado;
+            const proxima = PROXIMA ? ` · Próxima: ${jornadaConFecha(PROXIMA)}` : '';
+            const faseLiga = HAY_CUADRO ? 'Fase de grupos' : 'Liga';
             if (podio.campeon) estado = 'Torneo finalizado';
-            else if (!ULTIMA_JUGADA) estado = 'Previa del torneo' + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : ' · Calendario a confirmar');
-            else if (ULTIMA_JUGADA <= J_GRUPOS) estado = `Fase de grupos · Jornada ${ULTIMA_JUGADA} de ${J_GRUPOS}` + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : '');
-            else estado = `Fase final · ${nombreJornada(ULTIMA_JUGADA)}` + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : '');
+            else if (!ULTIMA_JUGADA) estado = 'Previa del torneo' + (proxima || ' · Calendario a confirmar');
+            else if (ULTIMA_JUGADA <= J_GRUPOS) estado = `${faseLiga} · Jornada ${ULTIMA_JUGADA} de ${J_GRUPOS}` + proxima;
+            else estado = `Fase final · ${nombreJornada(ULTIMA_JUGADA)}` + proxima;
             document.getElementById('estado-torneo').textContent = estado;
+            document.getElementById('formato-desc').textContent = FMT.descripcion || '';
             if (DATA.generado) document.getElementById('actualizado').textContent = `Actualizado: ${DATA.generado}`;
 
             if (podio.campeon) {
@@ -8173,6 +8196,7 @@
             prev.disabled = currentJornadaIndex >= sortedJornadas.length - 1;
             next.disabled = currentJornadaIndex <= 0;
 
+            const h2 = document.getElementById('results-title');
             const jNum = sortedJornadas[currentJornadaIndex];
             if (!jNum) {
                 titleEl.textContent = 'Jornada 1';
@@ -8181,8 +8205,21 @@
             }
 
             const matches = PARTIDOS_J[jNum] || [];
-            const isNext = matches.length > 0 && matches.every(m => m.is_scheduled);
-            titleEl.textContent = isNext ? `${nombreJornada(jNum)} (Próximo)` : nombreJornada(jNum);
+            if (!matches.length) {
+                // Jornada sin partidos de clubes cargados: se muestra el cruce de selecciones del calendario.
+                h2.textContent = 'Calendario';
+                titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA ? ' (Próxima)' : '');
+                list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
+                    <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
+                        <div class="flex-1 min-w-0 text-left text-base font-semibold text-gray-800 truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
+                        <div class="w-12 shrink-0 text-center text-sm font-extrabold uppercase text-blue-600">vs</div>
+                        <div class="flex-1 min-w-0 text-right text-base font-semibold text-gray-800 truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
+                    </div>`).join('');
+                return;
+            }
+            const isNext = matches.every(m => m.is_scheduled);
+            h2.textContent = isNext ? 'Calendario' : 'Resultados';
+            titleEl.textContent = isNext ? `${jornadaConFecha(jNum)} (Próximo)` : jornadaConFecha(jNum);
 
             const groups = {};
             matches.forEach(m => {
@@ -8250,37 +8287,54 @@
             const ordenDiv = d => { const n = parseInt(d, 10); return isNaN(n) ? 99 : n; };
             const ordenadas = [...SELECCIONES].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
+            const itemClub = (c, conNumero) => {
+                const r = rec[c.n];
+                const r_txt = r ? `<span class="text-[11px] text-gray-400 font-mono" title="Partidos en este Mundial: ${r.pj} · Goles ${r.gf}-${r.gc}">${r.g}G ${r.e}E ${r.p}P</span>` : '';
+                const num = conNumero ? `<span class="w-4 shrink-0 text-right text-[11px] font-mono text-gray-400">${c.o ?? ''}</span>` : '';
+                // Con plantel fijo todos son de 1ª: la división solo aporta en ediciones "por liga".
+                const div = conNumero ? '' : `<span class="text-[10px] text-gray-400">${esc(c.d)}</span>`;
+                return `<li class="club flex items-center justify-between gap-2 px-3 py-1.5" data-club="${esc(norm(c.n))}">
+                            <span class="flex items-center gap-2 min-w-0">${num}<span class="truncate text-gray-700">${esc(c.n)}</span></span>
+                            <span class="flex items-center gap-2 shrink-0">${r_txt}${div}</span>
+                        </li>`;
+            };
+
             grid.innerHTML = ordenadas.map(s => {
-                const porDiv = {};
-                s.clubes.forEach(c => { porDiv[c.d || '?'] = (porDiv[c.d || '?'] || 0) + 1; });
-                const chips = Object.entries(porDiv).sort((a, b) => ordenDiv(a[0]) - ordenDiv(b[0]))
-                    .map(([d, n]) => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${esc(d)} div · ${n}</span>`).join('');
                 const pos = HAY_GRUPOS ? rankOf(s.nombre, clasif) : null;
                 const t = clasif.find(x => x.name === s.nombre);
                 const badge = pos && pos < 900 ? `<span class="text-xs font-bold text-blue-800 bg-blue-50 rounded px-1.5 py-0.5" title="Posición en la clasificación">#${pos} · ${t.Pts} pts</span>` : '';
-                const clubes = [...s.clubes].sort((a, b) => (ordenDiv(a.d) - ordenDiv(b.d)) || a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }));
+
+                let chips, lista;
+                if (PLANTEL_FIJO) {
+                    // Plantel fijo: titulares numerados y suplentes
+                    const tit = s.clubes.filter(c => c.r !== 'S'), sup = s.clubes.filter(c => c.r === 'S');
+                    chips = '';
+                    lista = tit.map(c => itemClub(c, true)).join('') +
+                        (sup.length ? `<li class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-slate-50">Suplentes</li>` + sup.map(c => itemClub(c, true)).join('') : '');
+                } else {
+                    const porDiv = {};
+                    s.clubes.forEach(c => { porDiv[c.d || '?'] = (porDiv[c.d || '?'] || 0) + 1; });
+                    chips = `<div class="px-3 pb-3 flex flex-wrap gap-1 text-[11px]">` + Object.entries(porDiv).sort((a, b) => ordenDiv(a[0]) - ordenDiv(b[0]))
+                        .map(([d, n]) => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${esc(d)} div · ${n}</span>`).join('') + `</div>`;
+                    lista = [...s.clubes].sort((a, b) => (ordenDiv(a.d) - ordenDiv(b.d)) || a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }))
+                        .map(c => itemClub(c, false)).join('');
+                }
+                const detalle = s.dt ? `Seleccionador: ${esc(s.dt)}` : `${s.clubes.length} clubes`;
 
                 return `
                 <div class="sel-card border border-gray-200 rounded-lg bg-white shadow-sm" data-sel="${esc(norm(s.nombre))}">
-                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="false">
+                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="${PLANTEL_FIJO}">
                         <span class="text-xl leading-none">${flagHtml(s.nombre) || '⚽'}</span>
                         <span class="flex-1 min-w-0">
                             <span class="block font-semibold text-gray-800 truncate">${esc(s.nombre)}</span>
-                            <span class="block text-xs text-gray-500">${s.clubes.length} clubes</span>
+                            <span class="block text-xs text-gray-500 truncate" title="${detalle}">${detalle}</span>
                         </span>
                         ${badge}
-                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform shrink-0 ${PLANTEL_FIJO ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                    <div class="px-3 pb-3 flex flex-wrap gap-1 text-[11px]">${chips}</div>
-                    <ul class="club-list hidden border-t border-gray-100 max-h-80 overflow-y-auto text-sm divide-y divide-gray-50">
-                        ${clubes.map(c => {
-                            const r = rec[c.n];
-                            const r_txt = r ? `<span class="text-[11px] text-gray-400 font-mono" title="Partidos en este Mundial: ${r.pj} · Goles ${r.gf}-${r.gc}">${r.g}G ${r.e}E ${r.p}P</span>` : '';
-                            return `<li class="club flex items-center justify-between gap-2 px-3 py-1.5" data-club="${esc(norm(c.n))}">
-                                        <span class="truncate text-gray-700">${esc(c.n)}</span>
-                                        <span class="flex items-center gap-2 shrink-0">${r_txt}<span class="text-[10px] text-gray-400">${esc(c.d)}</span></span>
-                                    </li>`;
-                        }).join('')}
+                    ${chips}
+                    <ul class="club-list ${PLANTEL_FIJO ? '' : 'hidden'} border-t border-gray-100 max-h-80 overflow-y-auto text-sm divide-y divide-gray-50">
+                        ${lista || '<li class="px-3 py-2 text-gray-400">Plantel a confirmar</li>'}
                     </ul>
                 </div>`;
             }).join('');
@@ -8303,11 +8357,12 @@
                 const btn = card.querySelector('.sel-toggle');
                 const clubs = card.querySelectorAll('.club');
                 if (!q) {
+                    // Sin búsqueda: todo visible, y cada lista vuelve a su estado inicial.
                     card.classList.remove('hidden');
                     clubs.forEach(li => li.classList.remove('hidden', 'club-hit'));
-                    lista.classList.add('hidden');
-                    btn.setAttribute('aria-expanded', 'false');
-                    btn.querySelector('.arrow').classList.remove('rotate-180');
+                    lista.classList.toggle('hidden', !PLANTEL_FIJO);
+                    btn.setAttribute('aria-expanded', PLANTEL_FIJO);
+                    btn.querySelector('.arrow').classList.toggle('rotate-180', PLANTEL_FIJO);
                     visibles++;
                     return;
                 }
@@ -8336,8 +8391,11 @@
         function initializeApp() {
             const clasif = calcularClasificacion();
             PARTIDOS_J = partidosPorJornada();
-            sortedJornadas = Object.keys(PARTIDOS_J).map(Number).sort((a, b) => b - a);
-            currentJornadaIndex = 0;
+            const conClubes = Object.keys(PARTIDOS_J).map(Number);
+            sortedJornadas = [...new Set([...conClubes, ...CALENDARIO.map(c => c.jornada)])].sort((a, b) => b - a);
+            // Arranca en la última jornada con partidos de clubes; si no hay ninguna, en la próxima del calendario.
+            const inicial = conClubes.length ? Math.max(...conClubes) : (PROXIMA || sortedJornadas[sortedJornadas.length - 1]);
+            currentJornadaIndex = Math.max(0, sortedJornadas.indexOf(inicial));
 
             const podio = renderBracket(clasif);
             renderCabecera(podio);
@@ -8347,7 +8405,7 @@
             renderSelecciones(clasif);
 
             // Durante la fase de grupos la tabla va primero; en eliminatorias, el cuadro.
-            const enEliminatorias = ULTIMA_JUGADA > J_GRUPOS || (PROXIMA && PROXIMA > J_GRUPOS);
+            const enEliminatorias = HAY_CUADRO && (ULTIMA_JUGADA > J_GRUPOS || (PROXIMA && PROXIMA > J_GRUPOS));
             if (!enEliminatorias) {
                 const main = document.getElementById('main-grid');
                 main.after(document.getElementById('bracket-section'));

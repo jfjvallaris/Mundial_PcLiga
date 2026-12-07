@@ -63,6 +63,7 @@
                     <h1 id="titulo" class="text-4xl sm:text-5xl font-extrabold text-blue-800 tracking-tight text-shadow">Mundial PcLiga</h1>
                     <p id="subtitulo" class="text-xl text-gray-600 mt-2"></p>
                     <p id="estado-torneo" class="text-sm text-gray-500 mt-2"></p>
+                    <p id="formato-desc" class="text-sm text-gray-500 mt-1 max-w-xl mx-auto"></p>
                 </div>
             </div>
             <div id="campeon" class="hidden mt-5"></div>
@@ -132,12 +133,12 @@
             </section>
 
             <section class="lg:col-span-3 bg-white p-6 rounded-xl shadow-2xl h-fit" id="results-section">
-                <h2 class="text-2xl text-center font-bold mb-4 text-gray-800 border-b pb-2">Resultados</h2>
+                <h2 id="results-title" class="text-2xl text-center font-bold mb-4 text-gray-800 border-b pb-2">Resultados</h2>
 
                 <div id="jornada-controls" class="flex justify-between items-center mb-4">
-                    <button id="prev-btn" onclick="changeJornada(1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">&larr; Anterior</button>
-                    <span id="current-jornada-title" class="text-sm font-bold text-gray-700 text-center"></span>
-                    <button id="next-btn" onclick="changeJornada(-1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">Siguiente &rarr;</button>
+                    <button id="prev-btn" onclick="changeJornada(1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0">&larr; Anterior</button>
+                    <span id="current-jornada-title" class="text-sm font-bold text-gray-700 text-center px-2"></span>
+                    <button id="next-btn" onclick="changeJornada(-1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0">Siguiente &rarr;</button>
                 </div>
 
                 <div id="match-results-list" class="columns-1 gap-4 md:columns-[20rem]">
@@ -177,142 +178,32 @@
   "escudo": null,
   "estado": "en_juego",
   "palmares": null,
+  "selecciones": [
+   "Irlanda",
+   "Finlandia",
+   "Paraguay",
+   "Alemania",
+   "Bélgica",
+   "Suecia",
+   "Corea",
+   "Argentina",
+   "Costa Rica",
+   "Yugoslavia",
+   "Rusia",
+   "Japón",
+   "Brasil",
+   "España",
+   "Rumanía",
+   "Colombia",
+   "Portugal",
+   "Francia",
+   "Dinamarca",
+   "Bulgaria"
+  ],
   "formato": {
+   "descripcion": "Liga de 6 jornadas con clasificación única. Cada cruce de selecciones se juega entre sus 5 clubes titulares.",
    "jornadas_grupos": 6,
-   "zonas": [
-    {
-     "hasta": 8,
-     "etiqueta": "1-8: Octavos",
-     "estilo": "directo"
-    },
-    {
-     "hasta": 24,
-     "etiqueta": "9-24: Repesca",
-     "estilo": "repesca"
-    },
-    {
-     "hasta": null,
-     "etiqueta": "Eliminado",
-     "estilo": "eliminado"
-    }
-   ],
-   "nombres_jornadas": {
-    "7": "Repesca",
-    "8": "Octavos - Ida",
-    "9": "Octavos - Vuelta",
-    "10": "Cuartos - Ida",
-    "11": "Cuartos - Vuelta",
-    "12": "Semis - Ida",
-    "13": "Semis - Vuelta",
-    "14": "Final"
-   },
-   "fases": {
-    "repesca": {
-     "jornadas": [
-      7
-     ],
-     "tipo": "unico"
-    },
-    "octavos": {
-     "jornadas": [
-      8,
-      9
-     ],
-     "tipo": "ida_vuelta"
-    },
-    "cuartos": {
-     "jornadas": [
-      10,
-      11
-     ],
-     "tipo": "ida_vuelta"
-    },
-    "semis": {
-     "jornadas": [
-      12,
-      13
-     ],
-     "tipo": "ida_vuelta"
-    },
-    "final": {
-     "jornadas": [
-      14
-     ],
-     "tipo": "unico"
-    }
-   },
-   "llaves_repesca": {
-    "A": [
-     9,
-     24
-    ],
-    "B": [
-     10,
-     23
-    ],
-    "C": [
-     11,
-     22
-    ],
-    "D": [
-     12,
-     21
-    ],
-    "E": [
-     13,
-     20
-    ],
-    "F": [
-     14,
-     19
-    ],
-    "G": [
-     15,
-     18
-    ],
-    "H": [
-     16,
-     17
-    ]
-   },
-   "cuadro": [
-    {
-     "octavos": 1,
-     "repesca": "H"
-    },
-    {
-     "octavos": 8,
-     "repesca": "A"
-    },
-    {
-     "octavos": 4,
-     "repesca": "E"
-    },
-    {
-     "octavos": 5,
-     "repesca": "D"
-    },
-    {
-     "octavos": 2,
-     "repesca": "G"
-    },
-    {
-     "octavos": 7,
-     "repesca": "B"
-    },
-    {
-     "octavos": 3,
-     "repesca": "F"
-    },
-    {
-     "octavos": 6,
-     "repesca": "C"
-    }
-   ],
-   "reglas": {
-    "unico": "Definición directa (Repesca, Final, 3er Puesto). Mejor ranking aparece ARRIBA.",
-    "ida_vuelta": "El peor clasificado reta primero (aparece ARRIBA). Desempate: selección con más goles de clubes en la llave. Si persiste el empate, hay partido desempate el lunes, donde cuentan prórroga y penaltis."
-   }
+   "zonas": []
   },
   "id": "2026"
  },
@@ -338,2596 +229,1329 @@
    "bandera": "de",
    "clubes": [
     {
-     "n": "VfB Pinet",
-     "d": "1ª"
-    },
-    {
-     "n": "Dinastia FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Porlaromy",
-     "d": "1ª"
-    },
-    {
-     "n": "Clembuterol",
-     "d": "1ª"
-    },
-    {
-     "n": "Puskas CF",
-     "d": "1ª"
-    },
-    {
      "n": "CASPA_FC",
-     "d": "1ª"
-    },
-    {
-     "n": "PSOE",
-     "d": "1ª"
-    },
-    {
-     "n": "C.F.Català",
-     "d": "1ª"
-    },
-    {
-     "n": "F.C. RANAS",
-     "d": "1ª"
-    },
-    {
-     "n": "Tarsius",
-     "d": "1ª"
-    },
-    {
-     "n": "taxi C.F.",
-     "d": "1ª"
-    },
-    {
-     "n": "Abelinos FC",
-     "d": "1ª"
-    },
-    {
-     "n": "verdiblanco",
-     "d": "1ª"
-    },
-    {
-     "n": "CSAndres",
-     "d": "1ª"
-    },
-    {
-     "n": "malagon",
-     "d": "1ª"
-    },
-    {
-     "n": "AriasMontano",
-     "d": "1ª"
-    },
-    {
-     "n": "The Hellcats",
-     "d": "1ª"
-    },
-    {
-     "n": "Lubeck",
-     "d": "1ª"
-    },
-    {
-     "n": "bayer spanis",
-     "d": "1ª"
-    },
-    {
-     "n": "INOX FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Green devils",
-     "d": "2ª"
-    },
-    {
-     "n": "Mujeresrobot",
-     "d": "2ª"
-    },
-    {
-     "n": "perroflauta",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Castellon U.",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Dresdner SC",
-     "d": "2ª"
+     "n": "C.F.Català",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "Base 2",
-     "d": "3ª"
+     "n": "Clembuterol",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "BirraJuniors",
-     "d": "5ª"
+     "n": "Puskas CF",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Araujas FC",
-     "d": "5ª"
+     "n": "VfB Pinet",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
+    },
+    {
+     "n": "Lubeck",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "C.F.Català / Porlaromy",
+   "sorteo": 4
   },
   {
    "nombre": "Argentina",
    "bandera": "ar",
    "clubes": [
     {
-     "n": "GusanosButia",
-     "d": "1ª"
-    },
-    {
-     "n": "Atl. Tradis",
-     "d": "1ª"
-    },
-    {
      "n": "DeportivoHur",
-     "d": "1ª"
-    },
-    {
-     "n": "Narón Utd.",
-     "d": "1ª"
-    },
-    {
-     "n": "At. Edin",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "FC.Petrus",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Real Munilla",
-     "d": "1ª"
+     "n": "Narón Utd.",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Espanyol",
-     "d": "1ª"
-    },
-    {
-     "n": "Pulpillos FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Real Ravia",
-     "d": "1ª"
-    },
-    {
-     "n": "Barrabrava",
-     "d": "1ª"
-    },
-    {
-     "n": "MARAS VILLA",
-     "d": "1ª"
-    },
-    {
-     "n": "Gusa C.F.",
-     "d": "1ª"
-    },
-    {
-     "n": "Atromitos",
-     "d": "1ª"
-    },
-    {
-     "n": "Torne F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "Urquiza F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "Arenas F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "ALHAMBRA",
-     "d": "1ª"
-    },
-    {
-     "n": "R..ZARAGOZA",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "TeamAndoni",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "CHOPO CITY",
-     "d": "2ª"
+     "n": "Atl. Tradis",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "daniesFC",
-     "d": "2ª"
-    },
-    {
-     "n": "CD Tecca",
-     "d": "3ª"
-    },
-    {
-     "n": "Platero",
-     "d": "4ª"
-    },
-    {
-     "n": "Ermitilla",
-     "d": "5ª"
-    },
-    {
-     "n": "Sport Boys",
-     "d": "5ª"
+     "n": "GusanosButia",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Atl. Tradis / FC.Petrus",
+   "sorteo": 8
   },
   {
-   "nombre": "Belgica",
+   "nombre": "Bélgica",
    "bandera": "be",
    "clubes": [
     {
-     "n": "Rosario Ar",
-     "d": "1ª"
-    },
-    {
      "n": "Batet",
-     "d": "1ª"
-    },
-    {
-     "n": "Squirrel F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "TINTIN",
-     "d": "1ª"
-    },
-    {
-     "n": "Joint Boys",
-     "d": "1ª"
-    },
-    {
-     "n": "C.E. Mataro",
-     "d": "1ª"
-    },
-    {
-     "n": "Cen. Lechera",
-     "d": "1ª"
-    },
-    {
-     "n": "Cuellar",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "ZOZO Dj",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Belgium FC",
-     "d": "1ª"
+     "n": "Joint Boys",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "PEPELUIS F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "Nest 4.0",
-     "d": "1ª"
-    },
-    {
-     "n": "Fofitos",
-     "d": "1ª"
-    },
-    {
-     "n": "Depor73",
-     "d": "1ª"
-    },
-    {
-     "n": "Galledas FC",
-     "d": "1ª"
-    },
-    {
-     "n": "POCHO F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "Sevilla Atco",
-     "d": "1ª"
-    },
-    {
-     "n": "CD Bergen",
-     "d": "1ª"
-    },
-    {
-     "n": "ISS-Pro",
-     "d": "1ª"
-    },
-    {
-     "n": "PiCENA FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Guadalquivir",
-     "d": "2ª"
-    },
-    {
-     "n": "LE HAVRE",
-     "d": "2ª"
-    },
-    {
-     "n": "F.C. Sosa",
-     "d": "2ª"
-    },
-    {
-     "n": "EDelicias",
-     "d": "2ª"
-    },
-    {
-     "n": "Llanes F.C.",
-     "d": "3ª"
-    },
-    {
-     "n": "segafu",
-     "d": "3ª"
-    },
-    {
-     "n": "Confetti FC",
-     "d": "3ª"
-    },
-    {
-     "n": "C.T.E",
-     "d": "3ª"
-    },
-    {
-     "n": "VINAROS CF",
-     "d": "3ª"
+     "n": "Rosario Ar",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "Princess UCF",
-     "d": "5ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "C.X Sanxenxo",
-     "d": "5ª"
+     "n": "Greta FC",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
+    },
+    {
+     "n": "TINTIN",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Joint Boys / Squirrel F.C",
+   "sorteo": 5
   },
   {
    "nombre": "Brasil",
    "bandera": "br",
    "clubes": [
     {
-     "n": "TrainingTime",
-     "d": "1ª"
-    },
-    {
-     "n": "ARCANGEL",
-     "d": "1ª"
-    },
-    {
-     "n": "F.C.Masaos",
-     "d": "1ª"
-    },
-    {
-     "n": "UDFurtaPeras",
-     "d": "1ª"
-    },
-    {
-     "n": "La Eternidad",
-     "d": "1ª"
-    },
-    {
-     "n": "The Westford",
-     "d": "1ª"
-    },
-    {
-     "n": "Muchachos",
-     "d": "1ª"
-    },
-    {
      "n": "CF NouBarris",
-     "d": "1ª"
-    },
-    {
-     "n": "JositoTeam",
-     "d": "1ª"
-    },
-    {
-     "n": "PCaio",
-     "d": "1ª"
-    },
-    {
-     "n": "Kronos C.F.",
-     "d": "1ª"
-    },
-    {
-     "n": "canibal",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Chipis",
-     "d": "1ª"
-    },
-    {
-     "n": "Gen2012 CF",
-     "d": "1ª"
-    },
-    {
-     "n": "Cegato",
-     "d": "1ª"
-    },
-    {
-     "n": "Romario",
-     "d": "1ª"
-    },
-    {
-     "n": "Bismarck",
-     "d": "1ª"
-    },
-    {
-     "n": "Gofio F.C",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Drazycbull",
-     "d": "1ª"
-    },
-    {
-     "n": "PSG CITY",
-     "d": "2ª"
-    },
-    {
-     "n": "Kimba F.C",
-     "d": "2ª"
-    },
-    {
-     "n": "PadelFactory",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "Vosnaube",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "Esperanza",
-     "d": "2ª"
+     "n": "UDFurtaPeras",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Laguna City",
-     "d": "2ª"
+     "n": "F.C.Masaos",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "10JM10",
-     "d": "2ª"
-    },
-    {
-     "n": "Norisa F.C",
-     "d": "2ª"
-    },
-    {
-     "n": "Algiros FC",
-     "d": "3ª"
+     "n": "TrainingTime",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     }
-   ]
+   ],
+   "dt": "UDFurtaPeras",
+   "sorteo": 13
   },
   {
    "nombre": "Bulgaria",
    "bandera": "bg",
    "clubes": [
     {
-     "n": "Zipo 10",
-     "d": "1ª"
-    },
-    {
-     "n": "Vigo Palace",
-     "d": "1ª"
+     "n": "MANJULA",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Girona F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "MANJULA",
-     "d": "1ª"
-    },
-    {
-     "n": "Hormazuela",
-     "d": "1ª"
-    },
-    {
-     "n": "SASIJAINKO",
-     "d": "1ª"
-    },
-    {
-     "n": "Ochate CF",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "Aloha",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "Castelao",
-     "d": "1ª"
+     "n": "Zipo 10",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Nacional FC",
-     "d": "1ª"
+     "n": "Ochate CF",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "CF BAILEN",
-     "d": "1ª"
+     "n": "Vigo Palace",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "VIDIN",
-     "d": "1ª"
-    },
-    {
-     "n": "algarense",
-     "d": "1ª"
-    },
-    {
-     "n": "ROLPOWER",
-     "d": "1ª"
-    },
-    {
-     "n": "Coronitas",
-     "d": "2ª"
-    },
-    {
-     "n": "Vilamarin FC",
-     "d": "3ª"
-    },
-    {
-     "n": "Catral F.C.",
-     "d": "3ª"
-    },
-    {
-     "n": "Madriz Real",
-     "d": "5ª"
-    },
-    {
-     "n": "R.Vialnorte",
-     "d": "5ª"
+     "n": "SASIJAINKO",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
-  },
-  {
-   "nombre": "Chile",
-   "bandera": "cl",
-   "clubes": [
-    {
-     "n": "Intxaur",
-     "d": "1ª"
-    },
-    {
-     "n": "Protomech FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Martorell",
-     "d": "1ª"
-    },
-    {
-     "n": "Barrabases",
-     "d": "1ª"
-    },
-    {
-     "n": "Genova Triva",
-     "d": "1ª"
-    },
-    {
-     "n": "Wagen FC",
-     "d": "1ª"
-    },
-    {
-     "n": "CASTELL0N CD",
-     "d": "1ª"
-    },
-    {
-     "n": "Garrulaxe",
-     "d": "1ª"
-    },
-    {
-     "n": "ESPADA F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "Guanarteme",
-     "d": "1ª"
-    },
-    {
-     "n": "Anita FC",
-     "d": "1ª"
-    },
-    {
-     "n": "pure hot",
-     "d": "1ª"
-    },
-    {
-     "n": "Real Perlio",
-     "d": "1ª"
-    },
-    {
-     "n": "COBRELOA",
-     "d": "1ª"
-    },
-    {
-     "n": "Galactik Foo",
-     "d": "2ª"
-    },
-    {
-     "n": "canariaslibr",
-     "d": "2ª"
-    },
-    {
-     "n": "Carniceros",
-     "d": "5ª"
-    },
-    {
-     "n": "Tiana F.C",
-     "d": "5ª"
-    },
-    {
-     "n": "A RUA",
-     "d": "5ª"
-    }
-   ]
+   ],
+   "dt": "Vigo Palace",
+   "sorteo": 20
   },
   {
    "nombre": "Colombia",
    "bandera": "co",
    "clubes": [
     {
-     "n": "Envigado",
-     "d": "1ª"
+     "n": "Lost2dRiver",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
-     "n": "Lost2dRiver",
-     "d": "1ª"
+     "n": "Envigado",
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "GuaCaMaYoS",
-     "d": "1ª"
-    },
-    {
-     "n": "xInfernox",
-     "d": "1ª"
-    },
-    {
-     "n": "Union",
-     "d": "1ª"
-    },
-    {
-     "n": "Phoenix FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Melilla FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "At. Fontun",
-     "d": "1ª"
-    },
-    {
-     "n": "Astracan",
-     "d": "1ª"
-    },
-    {
-     "n": "Rojo Memoria",
-     "d": "1ª"
-    },
-    {
-     "n": "La Barca",
-     "d": "1ª"
-    },
-    {
-     "n": "Medellin FC",
-     "d": "1ª"
-    },
-    {
-     "n": "PINHEIRO",
-     "d": "1ª"
-    },
-    {
-     "n": "AvalancH",
-     "d": "1ª"
-    },
-    {
-     "n": "ValladolidFC",
-     "d": "1ª"
-    },
-    {
-     "n": "Santibanez",
-     "d": "1ª"
-    },
-    {
-     "n": "BENEMERITALP",
-     "d": "1ª"
-    },
-    {
-     "n": "CHACALES F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "C. Vigo",
-     "d": "2ª"
-    },
-    {
-     "n": "Beas CF",
-     "d": "2ª"
-    },
-    {
-     "n": "RalesCF",
-     "d": "3ª"
+     "n": "Phoenix FC",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     }
-   ]
+   ],
+   "dt": "Phoenix FC",
+   "sorteo": 16
   },
   {
    "nombre": "Corea",
    "bandera": "kr",
    "clubes": [
     {
-     "n": "La elite",
-     "d": "1ª"
+     "n": "jionde",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Parleste FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Pto Sagunto",
-     "d": "1ª"
-    },
-    {
-     "n": "jionde",
-     "d": "1ª"
-    },
-    {
-     "n": "Bayonja FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Julang",
-     "d": "1ª"
-    },
-    {
-     "n": "Meristem U",
-     "d": "1ª"
-    },
-    {
-     "n": "New Pdrajs",
-     "d": "1ª"
-    },
-    {
-     "n": "Pardaleras",
-     "d": "1ª"
+     "n": "La elite",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Notinatex",
-     "d": "1ª"
-    },
-    {
-     "n": "La Noal",
-     "d": "1ª"
-    },
-    {
-     "n": "Motocross FC",
-     "d": "1ª"
-    },
-    {
-     "n": "C.D.Lobon",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "Pilsen FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "UD SAN COSME",
-     "d": "3ª"
+     "n": "Pto Sagunto",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "Kurokami",
-     "d": "2ª"
-    },
-    {
-     "n": "Icheon Unite",
-     "d": "2ª"
-    },
-    {
-     "n": "Saguntino",
-     "d": "5ª"
+     "n": "Meristem U",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Pto Sagunto",
+   "sorteo": 7
   },
   {
    "nombre": "Costa Rica",
    "bandera": "cr",
    "clubes": [
     {
-     "n": "The Kies",
-     "d": "1ª"
-    },
-    {
-     "n": "los peques",
-     "d": "1ª"
-    },
-    {
-     "n": "Eresma C.F",
-     "d": "1ª"
-    },
-    {
-     "n": "ikeryna",
-     "d": "1ª"
-    },
-    {
      "n": "Stralis FC",
-     "d": "1ª"
-    },
-    {
-     "n": "the best",
-     "d": "1ª"
-    },
-    {
-     "n": "Bsquad",
-     "d": "1ª"
-    },
-    {
-     "n": "martires",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Ciudad Sur",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Metalico Red",
-     "d": "1ª"
+     "n": "Eresma C.F",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
+    },
+    {
+     "n": "Bsquad",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "C.D. Lugo",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Alepucela",
-     "d": "1ª"
+     "n": "ikeryna",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "latinos",
-     "d": "1ª"
-    },
-    {
-     "n": "le petit",
-     "d": "1ª"
-    },
-    {
-     "n": "RACING RASTA",
-     "d": "1ª"
-    },
-    {
-     "n": "FC Baraher",
-     "d": "1ª"
-    },
-    {
-     "n": "Regalandia",
-     "d": "1ª"
-    },
-    {
-     "n": "AE Prat",
-     "d": "5ª"
-    },
-    {
-     "n": "Pantera Rosa",
-     "d": "5ª"
+     "n": "The Kies",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "ikeryna / The Kies",
+   "sorteo": 9
   },
   {
    "nombre": "Dinamarca",
    "bandera": "dk",
    "clubes": [
     {
-     "n": "Ribe Utd",
-     "d": "1ª"
-    },
-    {
-     "n": "Kamchatka",
-     "d": "1ª"
-    },
-    {
      "n": "UD Sephiro",
-     "d": "1ª"
-    },
-    {
-     "n": "PoliAvutarda",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Floren Team",
-     "d": "1ª"
-    },
-    {
-     "n": "Ascoli",
-     "d": "1ª"
-    },
-    {
-     "n": "VamosLega",
-     "d": "1ª"
-    },
-    {
-     "n": "Billabona",
-     "d": "1ª"
-    },
-    {
-     "n": "Normandos",
-     "d": "1ª"
-    },
-    {
-     "n": "MondegueroFC",
-     "d": "1ª"
-    },
-    {
-     "n": "RayoVinichus",
-     "d": "1ª"
-    },
-    {
-     "n": "RCD ESPANYOL",
-     "d": "1ª"
-    },
-    {
-     "n": "Corvera FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Templarios",
-     "d": "1ª"
-    },
-    {
-     "n": "Warrior FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Navajas Team",
-     "d": "2ª"
-    },
-    {
-     "n": "Sanra Team",
-     "d": "2ª"
-    },
-    {
-     "n": "2275A41",
-     "d": "2ª"
-    },
-    {
-     "n": "Caraiddilea",
-     "d": "3ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "R. Zurbanita",
-     "d": "5ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
+    },
+    {
+     "n": "VamosLega",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
+    },
+    {
+     "n": "RCD ESPANYOL",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
+    },
+    {
+     "n": "Ribe Utd",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
+    },
+    {
+     "n": "Kamchatka",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
-  },
-  {
-   "nombre": "EE.UU.",
-   "bandera": "us",
-   "clubes": [
-    {
-     "n": "VALLE SFC",
-     "d": "1ª"
-    },
-    {
-     "n": "Orlando red",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Jedis",
-     "d": "1ª"
-    },
-    {
-     "n": "Rapapolvo FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Peluches",
-     "d": "1ª"
-    },
-    {
-     "n": "Flop YNWA",
-     "d": "1ª"
-    },
-    {
-     "n": "BELTEAM",
-     "d": "1ª"
-    },
-    {
-     "n": "FC PICASSO",
-     "d": "1ª"
-    },
-    {
-     "n": "Bichi F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "New Balafia",
-     "d": "1ª"
-    },
-    {
-     "n": "monito",
-     "d": "1ª"
-    },
-    {
-     "n": "Culero F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "AlbertVille",
-     "d": "1ª"
-    },
-    {
-     "n": "Juventude",
-     "d": "1ª"
-    },
-    {
-     "n": "lucens",
-     "d": "1ª"
-    },
-    {
-     "n": "Bald FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Trykys",
-     "d": "1ª"
-    },
-    {
-     "n": "Pucelanos",
-     "d": "1ª"
-    },
-    {
-     "n": "Garrote CF",
-     "d": "1ª"
-    },
-    {
-     "n": "YALMAKAN FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Hachis",
-     "d": "2ª"
-    },
-    {
-     "n": "Fiore Ainhoa",
-     "d": "2ª"
-    },
-    {
-     "n": "MMGVOSFC",
-     "d": "2ª"
-    },
-    {
-     "n": "Hawaira FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Migthy Ducks",
-     "d": "2ª"
-    },
-    {
-     "n": "ARRUA TEAM",
-     "d": "2ª"
-    },
-    {
-     "n": "Cartagonova",
-     "d": "2ª"
-    },
-    {
-     "n": "Scorpions",
-     "d": "3ª"
-    }
-   ]
-  },
-  {
-   "nombre": "Eslovenia",
-   "bandera": "si",
-   "clubes": [
-    {
-     "n": "Espartanos",
-     "d": "1ª"
-    },
-    {
-     "n": "slavenzahovi",
-     "d": "1ª"
-    },
-    {
-     "n": "Boneco093",
-     "d": "1ª"
-    },
-    {
-     "n": "Malaguti F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "TUSALANA",
-     "d": "1ª"
-    },
-    {
-     "n": "A.D. Ceuta",
-     "d": "1ª"
-    },
-    {
-     "n": "Giulia Almer",
-     "d": "1ª"
-    },
-    {
-     "n": "NK Zvezda",
-     "d": "1ª"
-    },
-    {
-     "n": "LUKINI",
-     "d": "1ª"
-    },
-    {
-     "n": "ATL.Bahia",
-     "d": "1ª"
-    },
-    {
-     "n": "Zarragozza",
-     "d": "1ª"
-    },
-    {
-     "n": "CDCastellon",
-     "d": "1ª"
-    },
-    {
-     "n": "Altabix",
-     "d": "1ª"
-    },
-    {
-     "n": "Scorpia",
-     "d": "1ª"
-    },
-    {
-     "n": "UE RIBA",
-     "d": "1ª"
-    },
-    {
-     "n": "ThE hErOe",
-     "d": "1ª"
-    },
-    {
-     "n": "MaLi FC",
-     "d": "1ª"
-    },
-    {
-     "n": "DOSSIS.ES",
-     "d": "2ª"
-    },
-    {
-     "n": "FC Moron",
-     "d": "2ª"
-    },
-    {
-     "n": "AntiIndepe",
-     "d": "2ª"
-    },
-    {
-     "n": "Olimpija Aga",
-     "d": "3ª"
-    },
-    {
-     "n": "Partizan Vit",
-     "d": "5ª"
-    },
-    {
-     "n": "ZARAGOZA",
-     "d": "5ª"
-    }
-   ]
+   ],
+   "dt": "Kamchatka",
+   "sorteo": 19
   },
   {
    "nombre": "España",
    "bandera": "es",
    "clubes": [
     {
-     "n": "Gran Canaria",
-     "d": "1ª"
-    },
-    {
-     "n": "Worms FC",
-     "d": "1ª"
-    },
-    {
-     "n": "SD Riazoas",
-     "d": "1ª"
-    },
-    {
-     "n": "Talavera CF",
-     "d": "1ª"
-    },
-    {
      "n": "SrMortred",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Jabberwocky",
-     "d": "1ª"
-    },
-    {
-     "n": "mesqunclub",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "AMANDA98",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "4VKS",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "Andalus C.D.",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Virtualmedia",
-     "d": "1ª"
+     "n": "Gran Canaria",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "La Legion",
-     "d": "1ª"
-    },
-    {
-     "n": "fc gesio",
-     "d": "1ª"
-    },
-    {
-     "n": "CHATILLA",
-     "d": "1ª"
-    },
-    {
-     "n": "TroyanoX CF",
-     "d": "1ª"
-    },
-    {
-     "n": "JMMG",
-     "d": "1ª"
-    },
-    {
-     "n": "HUSH UTD",
-     "d": "1ª"
-    },
-    {
-     "n": "Cachimbas FC",
-     "d": "1ª"
-    },
-    {
-     "n": "FCBLegends",
-     "d": "1ª"
-    },
-    {
-     "n": "Fc Rambolete",
-     "d": "1ª"
-    },
-    {
-     "n": "Murcia 2019",
-     "d": "2ª"
-    },
-    {
-     "n": "EspanyolST",
-     "d": "2ª"
-    },
-    {
-     "n": "BiR FC",
-     "d": "2ª"
-    },
-    {
-     "n": "FC basauri",
-     "d": "2ª"
-    },
-    {
-     "n": "Bizkaia F.C.",
-     "d": "2ª"
-    },
-    {
-     "n": "AVISPAS FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Real Branir",
-     "d": "2ª"
-    },
-    {
-     "n": "Atl. Astetas",
-     "d": "2ª"
-    },
-    {
-     "n": "ALOFC",
-     "d": "2ª"
-    },
-    {
-     "n": "VPG Spain",
-     "d": "2ª"
-    },
-    {
-     "n": "LosCojos",
-     "d": "2ª"
-    },
-    {
-     "n": "Juv. Estadio",
-     "d": "3ª"
-    },
-    {
-     "n": "BLACKMAMBAFC",
-     "d": "5ª"
-    },
-    {
-     "n": "Vaskitos FC",
-     "d": "5ª"
-    },
-    {
-     "n": "Hortaleza FC",
-     "d": "5ª"
-    },
-    {
-     "n": "Caramel Team",
-     "d": "5ª"
+     "n": "Talavera CF",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "mesqunclub",
+   "sorteo": 14
   },
   {
    "nombre": "Finlandia",
    "bandera": "fi",
    "clubes": [
     {
-     "n": "flaret",
-     "d": "1ª"
-    },
-    {
      "n": "Trivium",
-     "d": "1ª"
-    },
-    {
-     "n": "IFK Nordiska",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Ituteam",
-     "d": "1ª"
-    },
-    {
-     "n": "puchero CF",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "oviedopool",
-     "d": "1ª"
-    },
-    {
-     "n": "ManchEagles",
-     "d": "1ª"
-    },
-    {
-     "n": "SUPERRATON",
-     "d": "1ª"
-    },
-    {
-     "n": "Badalona",
-     "d": "1ª"
-    },
-    {
-     "n": "Plus Ultra",
-     "d": "1ª"
-    },
-    {
-     "n": "union tres",
-     "d": "1ª"
-    },
-    {
-     "n": "lugopool",
-     "d": "1ª"
-    },
-    {
-     "n": "OVYM FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Pink Floyd",
-     "d": "1ª"
-    },
-    {
-     "n": "Estepeno",
-     "d": "1ª"
-    },
-    {
-     "n": "Villa FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Palermitano",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Zebiya CF",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Panky",
-     "d": "1ª"
+     "n": "flaret",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Radiactivo",
-     "d": "2ª"
+     "n": "OVYM FC",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "CD GUADAIRA",
-     "d": "2ª"
-    },
-    {
-     "n": "Jaime CF",
-     "d": "4ª"
-    },
-    {
-     "n": "Lugones FC",
-     "d": "4ª"
+     "n": "ManchEagles",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "OVYM FC",
+   "sorteo": 2
   },
   {
    "nombre": "Francia",
    "bandera": "fr",
    "clubes": [
     {
-     "n": "CP Monte",
-     "d": "1ª"
-    },
-    {
-     "n": "Box Lunch",
-     "d": "1ª"
+     "n": "Cassuals",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "añuroc al",
-     "d": "1ª"
-    },
-    {
-     "n": "Puigvertenc",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "O Mapelli",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "buitres",
-     "d": "1ª"
-    },
-    {
-     "n": "UTOPIC",
-     "d": "1ª"
-    },
-    {
-     "n": "ELCHE atl",
-     "d": "1ª"
-    },
-    {
-     "n": "Valdastilla",
-     "d": "1ª"
-    },
-    {
-     "n": "ENFAF",
-     "d": "1ª"
-    },
-    {
-     "n": "Cassuals",
-     "d": "1ª"
-    },
-    {
-     "n": "Monbol",
-     "d": "1ª"
-    },
-    {
-     "n": "Montpellier",
-     "d": "1ª"
-    },
-    {
-     "n": "Iberia",
-     "d": "1ª"
-    },
-    {
-     "n": "C.D.Percha",
-     "d": "1ª"
-    },
-    {
-     "n": "Real13toros",
-     "d": "2ª"
-    },
-    {
-     "n": "RCD Mallorca",
-     "d": "2ª"
+     "n": "Puigvertenc",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
      "n": "RadioTimoteo",
-     "d": "3ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "St Andreas",
-     "d": "5ª"
+     "n": "CP Monte",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
+    },
+    {
+     "n": "Box Lunch",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Box Lunch / O Mapelli",
+   "sorteo": 18
   },
   {
-   "nombre": "Holanda",
-   "bandera": "nl",
+   "nombre": "Irlanda",
+   "bandera": "ie",
    "clubes": [
     {
-     "n": "Lebowsky FC",
-     "d": "1ª"
+     "n": "SEMBRAOS",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
-     "n": "C.D. Aragon",
-     "d": "1ª"
+     "n": "Hospitalet",
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Ath. Laguna",
-     "d": "1ª"
+     "n": "Galvan XIII",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "Errantes F.C",
-     "d": "1ª"
+     "n": "SHOHOKU",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Palestina FC",
-     "d": "1ª"
+     "n": "Rara Avis",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Jambos Locos",
-     "d": "1ª"
+     "n": "Mocasin",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "CD Dimoni",
-     "d": "1ª"
-    },
-    {
-     "n": "Volendam FC",
-     "d": "1ª"
-    },
-    {
-     "n": "MACHUPICHUS",
-     "d": "1ª"
-    },
-    {
-     "n": "circulo B",
-     "d": "1ª"
-    },
-    {
-     "n": "New Santaka",
-     "d": "1ª"
-    },
-    {
-     "n": "Benavente FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Club Jamaica",
-     "d": "1ª"
-    },
-    {
-     "n": "MUFC Champion",
-     "d": "1ª"
-    },
-    {
-     "n": "U. Viera",
-     "d": "1ª"
-    },
-    {
-     "n": "maikelfc",
-     "d": "1ª"
-    },
-    {
-     "n": "Salami Opsta",
-     "d": "1ª"
-    },
-    {
-     "n": "Alcor City",
-     "d": "1ª"
-    },
-    {
-     "n": "Ohnigres FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Quilmes A.C.",
-     "d": "2ª"
-    },
-    {
-     "n": "PERDIZ ROJA",
-     "d": "2ª"
-    },
-    {
-     "n": "Petardos FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Symmachiiari",
-     "d": "2ª"
-    },
-    {
-     "n": "AGRUPPLANT",
-     "d": "2ª"
-    },
-    {
-     "n": "CD Kart H.",
-     "d": "2ª"
-    },
-    {
-     "n": "Walpur FC",
-     "d": "2ª"
-    },
-    {
-     "n": "V. A. FC",
-     "d": "2ª"
-    },
-    {
-     "n": "Valderaduey",
-     "d": "2ª"
-    },
-    {
-     "n": "HAPPY DAY",
-     "d": "2ª"
-    },
-    {
-     "n": "ViejaGuardia",
-     "d": "2ª"
-    },
-    {
-     "n": "tito listo",
-     "d": "2ª"
-    },
-    {
-     "n": "Los Kevins",
-     "d": "2ª"
-    },
-    {
-     "n": "RH27 F.C",
-     "d": "3ª"
-    },
-    {
-     "n": "CLUB TOROS",
-     "d": "3ª"
-    },
-    {
-     "n": "Mambo F.C.",
-     "d": "4ª"
-    },
-    {
-     "n": "Joveixam",
-     "d": "5ª"
+     "n": "Velez",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Galvan XIII",
+   "sorteo": 1
   },
   {
-   "nombre": "Inglaterra",
-   "bandera": "gb-eng",
-   "clubes": [
-    {
-     "n": "Huesconsin",
-     "d": "1ª"
-    },
-    {
-     "n": "Inter Alcala",
-     "d": "1ª"
-    },
-    {
-     "n": "CF Se queda",
-     "d": "1ª"
-    },
-    {
-     "n": "The boss",
-     "d": "1ª"
-    },
-    {
-     "n": "Pakete.f.c",
-     "d": "1ª"
-    },
-    {
-     "n": "shaqisback",
-     "d": "1ª"
-    },
-    {
-     "n": "HeAvYMeTaL",
-     "d": "1ª"
-    },
-    {
-     "n": "munster",
-     "d": "1ª"
-    },
-    {
-     "n": "Elotto",
-     "d": "1ª"
-    },
-    {
-     "n": "CHUPU",
-     "d": "1ª"
-    },
-    {
-     "n": "Racing As",
-     "d": "1ª"
-    },
-    {
-     "n": "Salford FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Pel Droed",
-     "d": "1ª"
-    },
-    {
-     "n": "Martin FC",
-     "d": "1ª"
-    },
-    {
-     "n": "S. Marcial",
-     "d": "1ª"
-    },
-    {
-     "n": "Atlco de Sir",
-     "d": "1ª"
-    },
-    {
-     "n": "FC Moa",
-     "d": "1ª"
-    },
-    {
-     "n": "Analea F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "Trapiche",
-     "d": "2ª"
-    },
-    {
-     "n": "defectos",
-     "d": "2ª"
-    },
-    {
-     "n": "Tartessos CF",
-     "d": "2ª"
-    },
-    {
-     "n": "MadridF.C",
-     "d": "3ª"
-    },
-    {
-     "n": "ZURICK",
-     "d": "4ª"
-    },
-    {
-     "n": "Giluma",
-     "d": "4ª"
-    },
-    {
-     "n": "Yoyix FC",
-     "d": "4ª"
-    }
-   ]
-  },
-  {
-   "nombre": "Japon",
+   "nombre": "Japón",
    "bandera": "jp",
    "clubes": [
     {
      "n": "Jager United",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
-     "n": "tetoteam",
-     "d": "1ª"
-    },
-    {
-     "n": "Residuales",
-     "d": "1ª"
-    },
-    {
-     "n": "Montoya Ut",
-     "d": "1ª"
-    },
-    {
-     "n": "DRAGONBOL",
-     "d": "1ª"
-    },
-    {
-     "n": "Charmed",
-     "d": "1ª"
-    },
-    {
-     "n": "Masava",
-     "d": "1ª"
+     "n": "BerriTxarrak",
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "Risitas CF",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "F.C.MONCHO",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Troyanos FC",
-     "d": "1ª"
+     "n": "tetoteam",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Buambilla",
-     "d": "1ª"
+     "n": "Residuales",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "Toho F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "Kadoc FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Niupi S.C",
-     "d": "1ª"
-    },
-    {
-     "n": "Real Sancla",
-     "d": "1ª"
-    },
-    {
-     "n": "Vegan FK",
-     "d": "2ª"
-    },
-    {
-     "n": "NGM FC",
-     "d": "5ª"
-    },
-    {
-     "n": "Rodales F.C.",
-     "d": "5ª"
+     "n": "Montoya Ut",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "Risitas CF",
+   "sorteo": 12
   },
   {
    "nombre": "Paraguay",
    "bandera": "py",
    "clubes": [
     {
-     "n": "Diplo F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "VodkaLimon",
-     "d": "1ª"
-    },
-    {
-     "n": "Dep. Cigota",
-     "d": "1ª"
-    },
-    {
-     "n": "Big Fish",
-     "d": "1ª"
-    },
-    {
-     "n": "C.D.Tenerife",
-     "d": "1ª"
+     "n": "MostolesCity",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "iguasitges",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Inde FC",
-     "d": "1ª"
+     "n": "C.D.Tenerife",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Barderos FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Majeroro",
-     "d": "1ª"
+     "n": "Diplo F.C.",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "MostolesCity",
-     "d": "1ª"
+     "n": "VodkaLimon",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "Guarani",
-     "d": "2ª"
+     "n": "Inde FC",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
-  },
-  {
-   "nombre": "Peru",
-   "bandera": "pe",
-   "clubes": [
-    {
-     "n": "Verdes fc",
-     "d": "1ª"
-    },
-    {
-     "n": "RUMBERAS",
-     "d": "1ª"
-    },
-    {
-     "n": "trivinet.com",
-     "d": "1ª"
-    },
-    {
-     "n": "Armrodgon",
-     "d": "1ª"
-    },
-    {
-     "n": "punta F.C.",
-     "d": "1ª"
-    },
-    {
-     "n": "Fenix",
-     "d": "1ª"
-    },
-    {
-     "n": "RCRH1889",
-     "d": "1ª"
-    },
-    {
-     "n": "BM. CDL",
-     "d": "1ª"
-    },
-    {
-     "n": "Vet Team",
-     "d": "1ª"
-    },
-    {
-     "n": "CFS San Blas",
-     "d": "1ª"
-    },
-    {
-     "n": "kakain c.f",
-     "d": "1ª"
-    },
-    {
-     "n": "KANEKO",
-     "d": "1ª"
-    },
-    {
-     "n": "Craker Team",
-     "d": "1ª"
-    },
-    {
-     "n": "TRIGUEROS",
-     "d": "1ª"
-    },
-    {
-     "n": "Pachuca",
-     "d": "1ª"
-    },
-    {
-     "n": "Shin Chan",
-     "d": "2ª"
-    },
-    {
-     "n": "Union Chile",
-     "d": "2ª"
-    },
-    {
-     "n": "Puntasolymar",
-     "d": "2ª"
-    },
-    {
-     "n": "FIRO",
-     "d": "5ª"
-    }
-   ]
+   ],
+   "dt": "ZARAGOZA",
+   "sorteo": 3
   },
   {
    "nombre": "Portugal",
    "bandera": "pt",
    "clubes": [
     {
-     "n": "Werewolves",
-     "d": "1ª"
-    },
-    {
      "n": "FC Algeciras",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
-     "n": "San Anton",
-     "d": "1ª"
+     "n": "Werewolves",
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "InterStar",
-     "d": "1ª"
-    },
-    {
-     "n": "Luismi F.C",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Humboldt FC",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "BOKESTARS",
-     "d": "1ª"
+     "n": "San Anton",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "EgaraFc",
-     "d": "1ª"
-    },
-    {
-     "n": "Fouzinho FC",
-     "d": "1ª"
-    },
-    {
-     "n": "kozel",
-     "d": "1ª"
-    },
-    {
-     "n": "Mangakas F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "CARTAGINES",
-     "d": "1ª"
-    },
-    {
-     "n": "Lentiscales",
-     "d": "1ª"
-    },
-    {
-     "n": "CD Salford",
-     "d": "1ª"
-    },
-    {
-     "n": "VCF Valencia",
-     "d": "1ª"
-    },
-    {
-     "n": "Famelicao s",
-     "d": "2ª"
-    },
-    {
-     "n": "Bulletmen CF",
-     "d": "2ª"
-    },
-    {
-     "n": "MAGALLANES",
-     "d": "2ª"
-    },
-    {
-     "n": "Cartago Nova",
-     "d": "4ª"
-    },
-    {
-     "n": "Atl.Limon",
-     "d": "5ª"
+     "n": "Luismi F.C",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     }
-   ]
+   ],
+   "sorteo": 17
   },
   {
-   "nombre": "Rep. Irlanda",
-   "bandera": "ie",
-   "clubes": [
-    {
-     "n": "SHOHOKU",
-     "d": "1ª"
-    },
-    {
-     "n": "Rara Avis",
-     "d": "1ª"
-    },
-    {
-     "n": "Velez",
-     "d": "1ª"
-    },
-    {
-     "n": "Hospitalet",
-     "d": "1ª"
-    },
-    {
-     "n": "F.C.B. FISH",
-     "d": "1ª"
-    },
-    {
-     "n": "FC MAXIM05",
-     "d": "1ª"
-    },
-    {
-     "n": "JORDIER",
-     "d": "1ª"
-    },
-    {
-     "n": "ALL-BCN",
-     "d": "1ª"
-    },
-    {
-     "n": "Tabarka Pts",
-     "d": "1ª"
-    },
-    {
-     "n": "Ryans Team",
-     "d": "1ª"
-    },
-    {
-     "n": "Ansel",
-     "d": "1ª"
-    },
-    {
-     "n": "SEMBRAOS",
-     "d": "1ª"
-    },
-    {
-     "n": "Laboral",
-     "d": "1ª"
-    },
-    {
-     "n": "Galvan XIII",
-     "d": "1ª"
-    },
-    {
-     "n": "RHESUS FC",
-     "d": "2ª"
-    },
-    {
-     "n": "UD CANARIAS",
-     "d": "2ª"
-    },
-    {
-     "n": "Goll",
-     "d": "3ª"
-    }
-   ]
-  },
-  {
-   "nombre": "Rumania",
+   "nombre": "Rumanía",
    "bandera": "ro",
    "clubes": [
     {
-     "n": "The only one",
-     "d": "1ª"
+     "n": "Xomi",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Los Boliches",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Choches",
-     "d": "1ª"
-    },
-    {
-     "n": "CHEEKS",
-     "d": "1ª"
-    },
-    {
-     "n": "Xomi",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "SD Burela",
-     "d": "1ª"
-    },
-    {
-     "n": "Allstar S",
-     "d": "1ª"
-    },
-    {
-     "n": "Rozam uda",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "Whiteam",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "D. Cordoba",
-     "d": "1ª"
+     "n": "Los Choches",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Parleño",
-     "d": "1ª"
-    },
-    {
-     "n": "Yerai Force",
-     "d": "1ª"
-    },
-    {
-     "n": "LZP FC",
-     "d": "1ª"
-    },
-    {
-     "n": "PamantulPlat",
-     "d": "3ª"
-    },
-    {
-     "n": "Steaua daqui",
-     "d": "4ª"
-    },
-    {
-     "n": "Asturcias FC",
-     "d": "5ª"
+     "n": "CHEEKS",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     }
-   ]
+   ],
+   "dt": "Xomi",
+   "sorteo": 15
   },
   {
    "nombre": "Rusia",
    "bandera": "ru",
    "clubes": [
     {
-     "n": "NakedCity",
-     "d": "1ª"
+     "n": "kanpest",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "F.C.Sharkers",
-     "d": "1ª"
-    },
-    {
-     "n": "kanpest",
-     "d": "1ª"
-    },
-    {
-     "n": "The Tenors",
-     "d": "1ª"
-    },
-    {
-     "n": "Sevilla At",
-     "d": "1ª"
-    },
-    {
-     "n": "Almodovar CF",
-     "d": "1ª"
-    },
-    {
-     "n": "Rointe UD",
-     "d": "1ª"
-    },
-    {
-     "n": "Dalt la Vila",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "C.F. ALMENAR",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "el huracan",
-     "d": "1ª"
+     "n": "NakedCity",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "lagarch",
-     "d": "1ª"
+     "n": "Almodovar CF",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "San Telmo FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Rubin Kazan",
-     "d": "2ª"
-    },
-    {
-     "n": "C.Seversky",
-     "d": "2ª"
+     "n": "Rointe UD",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     }
-   ]
-  },
-  {
-   "nombre": "Sudafrica",
-   "bandera": "za",
-   "clubes": [
-    {
-     "n": "Kaizer FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Aspire FC",
-     "d": "1ª"
-    },
-    {
-     "n": "R.Quimeras",
-     "d": "1ª"
-    },
-    {
-     "n": "Coca Jrs.",
-     "d": "1ª"
-    },
-    {
-     "n": "Los Mochil",
-     "d": "1ª"
-    },
-    {
-     "n": "EuroCity",
-     "d": "1ª"
-    },
-    {
-     "n": "Carajillo",
-     "d": "1ª"
-    },
-    {
-     "n": "TAZZX",
-     "d": "1ª"
-    },
-    {
-     "n": "Guadiana",
-     "d": "1ª"
-    },
-    {
-     "n": "Oto FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Castillo FC",
-     "d": "1ª"
-    },
-    {
-     "n": "La Sierra",
-     "d": "5ª"
-    }
-   ]
+   ],
+   "dt": "Almodovar CF",
+   "sorteo": 11
   },
   {
    "nombre": "Suecia",
    "bandera": "se",
    "clubes": [
     {
-     "n": "SD Brion",
-     "d": "1ª"
-    },
-    {
      "n": "The Cannibal",
-     "d": "1ª"
-    },
-    {
-     "n": "Raudex",
-     "d": "1ª"
-    },
-    {
-     "n": "Laboure CF",
-     "d": "1ª"
-    },
-    {
-     "n": "EL PUERTO",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "Águilas",
-     "d": "1ª"
-    },
-    {
-     "n": "Vasa FC",
-     "d": "1ª"
-    },
-    {
-     "n": "CSKargos",
-     "d": "1ª"
-    },
-    {
-     "n": "Mascleta",
-     "d": "1ª"
-    },
-    {
-     "n": "Pachanga F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "Carcedo",
-     "d": "1ª"
-    },
-    {
-     "n": "Slagtra VCF",
-     "d": "1ª"
-    },
-    {
-     "n": "FC.PLASENCIA",
-     "d": "1ª"
-    },
-    {
-     "n": "Black Zurich",
-     "d": "1ª"
-    },
-    {
-     "n": "AS FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Torreta C.F.",
-     "d": "1ª"
-    },
-    {
-     "n": "Nomadas FC",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
      "n": "Carp C.F",
-     "d": "2ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
-     "n": "Puxasturies",
-     "d": "2ª"
+     "n": "Laboure CF",
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Cadi CF",
-     "d": "2ª"
+     "n": "SD Brion",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "CD Odelot",
-     "d": "5ª"
+     "n": "Nomadas FC",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "ISLA MAGICA",
-     "d": "5ª"
-    },
-    {
-     "n": "Hualaan MT",
-     "d": "5ª"
+     "n": "Raudex",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
-  },
-  {
-   "nombre": "Uruguay",
-   "bandera": "uy",
-   "clubes": [
-    {
-     "n": "Sabadell F.C",
-     "d": "1ª"
-    },
-    {
-     "n": "balmes.c.f",
-     "d": "1ª"
-    },
-    {
-     "n": "Wataru CF",
-     "d": "1ª"
-    },
-    {
-     "n": "Piratas",
-     "d": "1ª"
-    },
-    {
-     "n": "URUGUAYOS FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Helados FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Meque",
-     "d": "1ª"
-    },
-    {
-     "n": "CA Fierro",
-     "d": "1ª"
-    },
-    {
-     "n": "CD EL RUBIO",
-     "d": "1ª"
-    },
-    {
-     "n": "Pepineta",
-     "d": "1ª"
-    },
-    {
-     "n": "HAMBURGO FC",
-     "d": "1ª"
-    },
-    {
-     "n": "Bismark.c.f",
-     "d": "1ª"
-    },
-    {
-     "n": "RIVER CLUB",
-     "d": "1ª"
-    },
-    {
-     "n": "Noufib",
-     "d": "1ª"
-    },
-    {
-     "n": "Timolandia",
-     "d": "2ª"
-    }
-   ]
+   ],
+   "dt": "SD Brion",
+   "sorteo": 6
   },
   {
    "nombre": "Yugoslavia",
    "bandera": "yu",
    "clubes": [
     {
-     "n": "Berdica Fc",
-     "d": "1ª"
-    },
-    {
-     "n": "FERZA TEAM",
-     "d": "1ª"
-    },
-    {
-     "n": "MugiwaraTeam",
-     "d": "1ª"
-    },
-    {
-     "n": "Uchi-mata",
-     "d": "1ª"
-    },
-    {
-     "n": "skuirlys 2.0",
-     "d": "1ª"
-    },
-    {
-     "n": "Molins C.F.",
-     "d": "1ª"
-    },
-    {
-     "n": "Tifosi FC",
-     "d": "1ª"
+     "n": "William Team",
+     "d": "1ª",
+     "r": "T",
+     "o": 1
     },
     {
      "n": "At.Eivissenc",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 2
     },
     {
-     "n": "Vargas Team",
-     "d": "1ª"
+     "n": "Tifosi FC",
+     "d": "1ª",
+     "r": "T",
+     "o": 3
     },
     {
      "n": "ROLARJO",
-     "d": "1ª"
+     "d": "1ª",
+     "r": "T",
+     "o": 4
     },
     {
-     "n": "Atl. Plines",
-     "d": "1ª"
+     "n": "skuirlys 2.0",
+     "d": "1ª",
+     "r": "T",
+     "o": 5
     },
     {
-     "n": "Cisterniga",
-     "d": "1ª"
+     "n": "Berdica Fc",
+     "d": "1ª",
+     "r": "S",
+     "o": 6
     },
     {
-     "n": "Red Xhenakes",
-     "d": "1ª"
-    },
-    {
-     "n": "Liverfull",
-     "d": "1ª"
-    },
-    {
-     "n": "US Kanari",
-     "d": "1ª"
-    },
-    {
-     "n": "Ass Hair C.D",
-     "d": "1ª"
-    },
-    {
-     "n": "Resacon",
-     "d": "1ª"
-    },
-    {
-     "n": "Triana F.C.",
-     "d": "2ª"
-    },
-    {
-     "n": "Patascombro",
-     "d": "3ª"
-    },
-    {
-     "n": "Plava Zvezda",
-     "d": "5ª"
-    },
-    {
-     "n": "Salinas City",
-     "d": "5ª"
-    },
-    {
-     "n": "CLAUSAN FC",
-     "d": "5ª"
+     "n": "FERZA TEAM",
+     "d": "1ª",
+     "r": "S",
+     "o": 7
     }
-   ]
+   ],
+   "dt": "CLAUSAN FC",
+   "sorteo": 10
   }
  ],
  "partidos": [],
- "generado": "03/12/2026 08:37"
+ "calendario": [
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Irlanda",
+   "visit": "Rusia"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Finlandia",
+   "visit": "Japón"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Paraguay",
+   "visit": "Brasil"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Alemania",
+   "visit": "España"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Bélgica",
+   "visit": "Rumanía"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Suecia",
+   "visit": "Colombia"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Corea",
+   "visit": "Portugal"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Argentina",
+   "visit": "Francia"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Costa Rica",
+   "visit": "Dinamarca"
+  },
+  {
+   "jornada": 1,
+   "fecha": "2026-12-12",
+   "local": "Yugoslavia",
+   "visit": "Bulgaria"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Japón",
+   "visit": "Irlanda"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Brasil",
+   "visit": "Finlandia"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "España",
+   "visit": "Paraguay"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Rumanía",
+   "visit": "Alemania"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Colombia",
+   "visit": "Bélgica"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Portugal",
+   "visit": "Suecia"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Francia",
+   "visit": "Corea"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Dinamarca",
+   "visit": "Argentina"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Bulgaria",
+   "visit": "Costa Rica"
+  },
+  {
+   "jornada": 2,
+   "fecha": "2026-12-16",
+   "local": "Rusia",
+   "visit": "Yugoslavia"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Irlanda",
+   "visit": "Brasil"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Finlandia",
+   "visit": "España"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Paraguay",
+   "visit": "Rumanía"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Alemania",
+   "visit": "Colombia"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Bélgica",
+   "visit": "Portugal"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Suecia",
+   "visit": "Francia"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Corea",
+   "visit": "Dinamarca"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Argentina",
+   "visit": "Bulgaria"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Costa Rica",
+   "visit": "Rusia"
+  },
+  {
+   "jornada": 3,
+   "fecha": "2026-12-19",
+   "local": "Yugoslavia",
+   "visit": "Japón"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "España",
+   "visit": "Irlanda"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Rumanía",
+   "visit": "Finlandia"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Colombia",
+   "visit": "Paraguay"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Portugal",
+   "visit": "Alemania"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Francia",
+   "visit": "Bélgica"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Dinamarca",
+   "visit": "Suecia"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Bulgaria",
+   "visit": "Corea"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Rusia",
+   "visit": "Argentina"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Japón",
+   "visit": "Costa Rica"
+  },
+  {
+   "jornada": 4,
+   "fecha": "2026-12-23",
+   "local": "Brasil",
+   "visit": "Yugoslavia"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Irlanda",
+   "visit": "Rumanía"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Finlandia",
+   "visit": "Colombia"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Paraguay",
+   "visit": "Portugal"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Alemania",
+   "visit": "Francia"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Bélgica",
+   "visit": "Dinamarca"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Suecia",
+   "visit": "Bulgaria"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Corea",
+   "visit": "Rusia"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Argentina",
+   "visit": "Japón"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Costa Rica",
+   "visit": "Brasil"
+  },
+  {
+   "jornada": 5,
+   "fecha": "2026-12-26",
+   "local": "Yugoslavia",
+   "visit": "España"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Colombia",
+   "visit": "Irlanda"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Portugal",
+   "visit": "Finlandia"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Francia",
+   "visit": "Paraguay"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Dinamarca",
+   "visit": "Alemania"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Bulgaria",
+   "visit": "Bélgica"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Rusia",
+   "visit": "Suecia"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Japón",
+   "visit": "Corea"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Brasil",
+   "visit": "Argentina"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "España",
+   "visit": "Costa Rica"
+  },
+  {
+   "jornada": 6,
+   "fecha": "2026-12-30",
+   "local": "Rumanía",
+   "visit": "Yugoslavia"
+  }
+ ],
+ "generado": "07/12/2026 12:37"
 }</script>
     <script>
         // ===================================================================
@@ -2940,9 +1564,12 @@
         const FMT = ED.formato || {};
         const SELECCIONES = DATA.selecciones || [];
         const PARTIDOS = DATA.partidos || [];
+        const CALENDARIO = DATA.calendario || [];   // fixture de selecciones: {jornada, fecha, local, visit}
         const J_GRUPOS = FMT.jornadas_grupos || 6;
         const FASES = FMT.fases || {};
         const NOMBRES_J = FMT.nombres_jornadas || {};
+        const HAY_CUADRO = Array.isArray(FMT.cuadro) && FMT.cuadro.length > 0;   // ¿la edición tiene fase final?
+        const PLANTEL_FIJO = SELECCIONES.some(s => s.clubes.some(c => c.r));     // planteles con titulares/suplentes
 
         const ZONA_ESTILOS = {
             directo:   { fila: 'rank-1-8',     punto: 'bg-teal-500' },
@@ -2975,9 +1602,19 @@
         // Estado general del torneo
         const jornadasJugadas = [...new Set(PARTIDOS.filter(jugado).map(m => m.jornada))].sort((a, b) => a - b);
         const ULTIMA_JUGADA = jornadasJugadas.length ? jornadasJugadas[jornadasJugadas.length - 1] : 0;
-        const PROXIMA = [...new Set(PARTIDOS.filter(m => !jugado(m)).map(m => m.jornada))].filter(j => j > ULTIMA_JUGADA).sort((a, b) => a - b)[0] || null;
+        const PROXIMA = [...new Set([...PARTIDOS.filter(m => !jugado(m)).map(m => m.jornada), ...CALENDARIO.map(c => c.jornada)])]
+            .filter(j => j > ULTIMA_JUGADA).sort((a, b) => a - b)[0] || null;
         const HAY_GRUPOS = PARTIDOS.some(m => jugado(m) && m.jornada <= J_GRUPOS);
         const nombreJornada = j => NOMBRES_J[j] || `Jornada ${j}`;
+
+        // Fecha de una jornada según el calendario: '2026-12-12' -> 'sáb 12 dic'
+        function fechaJornada(j) {
+            const iso = (CALENDARIO.find(c => c.jornada === j && c.fecha) || {}).fecha;
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+            if (!m) return iso || '';
+            return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+        }
+        const jornadaConFecha = j => nombreJornada(j) + (fechaJornada(j) ? ` · ${fechaJornada(j)}` : '');
 
         // ===================================================================
         // CÁLCULOS
@@ -3129,6 +1766,11 @@
         }
 
         function renderBracket(clasif) {
+            if (!HAY_CUADRO) {
+                // Edición sin fase final configurada: se oculta el cuadro; el podio sale de edicion.json.
+                document.getElementById('bracket-section').classList.add('hidden');
+                return { campeon: ED.palmares?.campeon || null, subcampeon: ED.palmares?.subcampeon || null, tercero: ED.palmares?.tercero || null };
+            }
             const grid = document.getElementById('bracket-grid');
             grid.innerHTML = '';
             const llaves = FMT.llaves_repesca || {};
@@ -3197,11 +1839,14 @@
             }
 
             let estado;
+            const proxima = PROXIMA ? ` · Próxima: ${jornadaConFecha(PROXIMA)}` : '';
+            const faseLiga = HAY_CUADRO ? 'Fase de grupos' : 'Liga';
             if (podio.campeon) estado = 'Torneo finalizado';
-            else if (!ULTIMA_JUGADA) estado = 'Previa del torneo' + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : ' · Calendario a confirmar');
-            else if (ULTIMA_JUGADA <= J_GRUPOS) estado = `Fase de grupos · Jornada ${ULTIMA_JUGADA} de ${J_GRUPOS}` + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : '');
-            else estado = `Fase final · ${nombreJornada(ULTIMA_JUGADA)}` + (PROXIMA ? ` · Próxima: ${nombreJornada(PROXIMA)}` : '');
+            else if (!ULTIMA_JUGADA) estado = 'Previa del torneo' + (proxima || ' · Calendario a confirmar');
+            else if (ULTIMA_JUGADA <= J_GRUPOS) estado = `${faseLiga} · Jornada ${ULTIMA_JUGADA} de ${J_GRUPOS}` + proxima;
+            else estado = `Fase final · ${nombreJornada(ULTIMA_JUGADA)}` + proxima;
             document.getElementById('estado-torneo').textContent = estado;
+            document.getElementById('formato-desc').textContent = FMT.descripcion || '';
             if (DATA.generado) document.getElementById('actualizado').textContent = `Actualizado: ${DATA.generado}`;
 
             if (podio.campeon) {
@@ -3288,6 +1933,7 @@
             prev.disabled = currentJornadaIndex >= sortedJornadas.length - 1;
             next.disabled = currentJornadaIndex <= 0;
 
+            const h2 = document.getElementById('results-title');
             const jNum = sortedJornadas[currentJornadaIndex];
             if (!jNum) {
                 titleEl.textContent = 'Jornada 1';
@@ -3296,8 +1942,21 @@
             }
 
             const matches = PARTIDOS_J[jNum] || [];
-            const isNext = matches.length > 0 && matches.every(m => m.is_scheduled);
-            titleEl.textContent = isNext ? `${nombreJornada(jNum)} (Próximo)` : nombreJornada(jNum);
+            if (!matches.length) {
+                // Jornada sin partidos de clubes cargados: se muestra el cruce de selecciones del calendario.
+                h2.textContent = 'Calendario';
+                titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA ? ' (Próxima)' : '');
+                list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
+                    <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
+                        <div class="flex-1 min-w-0 text-left text-base font-semibold text-gray-800 truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
+                        <div class="w-12 shrink-0 text-center text-sm font-extrabold uppercase text-blue-600">vs</div>
+                        <div class="flex-1 min-w-0 text-right text-base font-semibold text-gray-800 truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
+                    </div>`).join('');
+                return;
+            }
+            const isNext = matches.every(m => m.is_scheduled);
+            h2.textContent = isNext ? 'Calendario' : 'Resultados';
+            titleEl.textContent = isNext ? `${jornadaConFecha(jNum)} (Próximo)` : jornadaConFecha(jNum);
 
             const groups = {};
             matches.forEach(m => {
@@ -3365,37 +2024,54 @@
             const ordenDiv = d => { const n = parseInt(d, 10); return isNaN(n) ? 99 : n; };
             const ordenadas = [...SELECCIONES].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
+            const itemClub = (c, conNumero) => {
+                const r = rec[c.n];
+                const r_txt = r ? `<span class="text-[11px] text-gray-400 font-mono" title="Partidos en este Mundial: ${r.pj} · Goles ${r.gf}-${r.gc}">${r.g}G ${r.e}E ${r.p}P</span>` : '';
+                const num = conNumero ? `<span class="w-4 shrink-0 text-right text-[11px] font-mono text-gray-400">${c.o ?? ''}</span>` : '';
+                // Con plantel fijo todos son de 1ª: la división solo aporta en ediciones "por liga".
+                const div = conNumero ? '' : `<span class="text-[10px] text-gray-400">${esc(c.d)}</span>`;
+                return `<li class="club flex items-center justify-between gap-2 px-3 py-1.5" data-club="${esc(norm(c.n))}">
+                            <span class="flex items-center gap-2 min-w-0">${num}<span class="truncate text-gray-700">${esc(c.n)}</span></span>
+                            <span class="flex items-center gap-2 shrink-0">${r_txt}${div}</span>
+                        </li>`;
+            };
+
             grid.innerHTML = ordenadas.map(s => {
-                const porDiv = {};
-                s.clubes.forEach(c => { porDiv[c.d || '?'] = (porDiv[c.d || '?'] || 0) + 1; });
-                const chips = Object.entries(porDiv).sort((a, b) => ordenDiv(a[0]) - ordenDiv(b[0]))
-                    .map(([d, n]) => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${esc(d)} div · ${n}</span>`).join('');
                 const pos = HAY_GRUPOS ? rankOf(s.nombre, clasif) : null;
                 const t = clasif.find(x => x.name === s.nombre);
                 const badge = pos && pos < 900 ? `<span class="text-xs font-bold text-blue-800 bg-blue-50 rounded px-1.5 py-0.5" title="Posición en la clasificación">#${pos} · ${t.Pts} pts</span>` : '';
-                const clubes = [...s.clubes].sort((a, b) => (ordenDiv(a.d) - ordenDiv(b.d)) || a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }));
+
+                let chips, lista;
+                if (PLANTEL_FIJO) {
+                    // Plantel fijo: titulares numerados y suplentes
+                    const tit = s.clubes.filter(c => c.r !== 'S'), sup = s.clubes.filter(c => c.r === 'S');
+                    chips = '';
+                    lista = tit.map(c => itemClub(c, true)).join('') +
+                        (sup.length ? `<li class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-slate-50">Suplentes</li>` + sup.map(c => itemClub(c, true)).join('') : '');
+                } else {
+                    const porDiv = {};
+                    s.clubes.forEach(c => { porDiv[c.d || '?'] = (porDiv[c.d || '?'] || 0) + 1; });
+                    chips = `<div class="px-3 pb-3 flex flex-wrap gap-1 text-[11px]">` + Object.entries(porDiv).sort((a, b) => ordenDiv(a[0]) - ordenDiv(b[0]))
+                        .map(([d, n]) => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${esc(d)} div · ${n}</span>`).join('') + `</div>`;
+                    lista = [...s.clubes].sort((a, b) => (ordenDiv(a.d) - ordenDiv(b.d)) || a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }))
+                        .map(c => itemClub(c, false)).join('');
+                }
+                const detalle = s.dt ? `Seleccionador: ${esc(s.dt)}` : `${s.clubes.length} clubes`;
 
                 return `
                 <div class="sel-card border border-gray-200 rounded-lg bg-white shadow-sm" data-sel="${esc(norm(s.nombre))}">
-                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="false">
+                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="${PLANTEL_FIJO}">
                         <span class="text-xl leading-none">${flagHtml(s.nombre) || '⚽'}</span>
                         <span class="flex-1 min-w-0">
                             <span class="block font-semibold text-gray-800 truncate">${esc(s.nombre)}</span>
-                            <span class="block text-xs text-gray-500">${s.clubes.length} clubes</span>
+                            <span class="block text-xs text-gray-500 truncate" title="${detalle}">${detalle}</span>
                         </span>
                         ${badge}
-                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform shrink-0 ${PLANTEL_FIJO ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                    <div class="px-3 pb-3 flex flex-wrap gap-1 text-[11px]">${chips}</div>
-                    <ul class="club-list hidden border-t border-gray-100 max-h-80 overflow-y-auto text-sm divide-y divide-gray-50">
-                        ${clubes.map(c => {
-                            const r = rec[c.n];
-                            const r_txt = r ? `<span class="text-[11px] text-gray-400 font-mono" title="Partidos en este Mundial: ${r.pj} · Goles ${r.gf}-${r.gc}">${r.g}G ${r.e}E ${r.p}P</span>` : '';
-                            return `<li class="club flex items-center justify-between gap-2 px-3 py-1.5" data-club="${esc(norm(c.n))}">
-                                        <span class="truncate text-gray-700">${esc(c.n)}</span>
-                                        <span class="flex items-center gap-2 shrink-0">${r_txt}<span class="text-[10px] text-gray-400">${esc(c.d)}</span></span>
-                                    </li>`;
-                        }).join('')}
+                    ${chips}
+                    <ul class="club-list ${PLANTEL_FIJO ? '' : 'hidden'} border-t border-gray-100 max-h-80 overflow-y-auto text-sm divide-y divide-gray-50">
+                        ${lista || '<li class="px-3 py-2 text-gray-400">Plantel a confirmar</li>'}
                     </ul>
                 </div>`;
             }).join('');
@@ -3418,11 +2094,12 @@
                 const btn = card.querySelector('.sel-toggle');
                 const clubs = card.querySelectorAll('.club');
                 if (!q) {
+                    // Sin búsqueda: todo visible, y cada lista vuelve a su estado inicial.
                     card.classList.remove('hidden');
                     clubs.forEach(li => li.classList.remove('hidden', 'club-hit'));
-                    lista.classList.add('hidden');
-                    btn.setAttribute('aria-expanded', 'false');
-                    btn.querySelector('.arrow').classList.remove('rotate-180');
+                    lista.classList.toggle('hidden', !PLANTEL_FIJO);
+                    btn.setAttribute('aria-expanded', PLANTEL_FIJO);
+                    btn.querySelector('.arrow').classList.toggle('rotate-180', PLANTEL_FIJO);
                     visibles++;
                     return;
                 }
@@ -3451,8 +2128,11 @@
         function initializeApp() {
             const clasif = calcularClasificacion();
             PARTIDOS_J = partidosPorJornada();
-            sortedJornadas = Object.keys(PARTIDOS_J).map(Number).sort((a, b) => b - a);
-            currentJornadaIndex = 0;
+            const conClubes = Object.keys(PARTIDOS_J).map(Number);
+            sortedJornadas = [...new Set([...conClubes, ...CALENDARIO.map(c => c.jornada)])].sort((a, b) => b - a);
+            // Arranca en la última jornada con partidos de clubes; si no hay ninguna, en la próxima del calendario.
+            const inicial = conClubes.length ? Math.max(...conClubes) : (PROXIMA || sortedJornadas[sortedJornadas.length - 1]);
+            currentJornadaIndex = Math.max(0, sortedJornadas.indexOf(inicial));
 
             const podio = renderBracket(clasif);
             renderCabecera(podio);
@@ -3462,7 +2142,7 @@
             renderSelecciones(clasif);
 
             // Durante la fase de grupos la tabla va primero; en eliminatorias, el cuadro.
-            const enEliminatorias = ULTIMA_JUGADA > J_GRUPOS || (PROXIMA && PROXIMA > J_GRUPOS);
+            const enEliminatorias = HAY_CUADRO && (ULTIMA_JUGADA > J_GRUPOS || (PROXIMA && PROXIMA > J_GRUPOS));
             if (!enEliminatorias) {
                 const main = document.getElementById('main-grid');
                 main.after(document.getElementById('bracket-section'));
