@@ -1,0 +1,16 @@
+[
+ {
+  "id": "2026",
+  "titulo": "Mundial XXVI",
+  "subtitulo": "Temporada 2026",
+  "actual": true,
+  "campeon": null
+ },
+ {
+  "id": "2025",
+  "titulo": "Mundial Sudáfrica XXV",
+  "subtitulo": "Temporada 2025",
+  "actual": false,
+  "campeon": "Inglaterra"
+ }
+]
