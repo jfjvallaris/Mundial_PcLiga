@@ -7816,7 +7816,7 @@
   }
  ],
  "calendario": [],
- "generado": "07/12/2026 13:04"
+ "generado": "10/12/2026 18:40"
 }</script>
     <script>
         // ===================================================================
@@ -7873,12 +7873,19 @@
         const HAY_GRUPOS = PARTIDOS.some(m => jugado(m) && m.jornada <= J_GRUPOS);
         const nombreJornada = j => NOMBRES_J[j] || `Jornada ${j}`;
 
-        // Fecha de una jornada según el calendario: '2026-12-12' -> 'sáb 12 dic'
-        function fechaJornada(j) {
-            const iso = (CALENDARIO.find(c => c.jornada === j && c.fecha) || {}).fecha;
+        // Fecha según el calendario: '2026-12-12' -> 'sáb 12 dic'. Cada cruce tiene la suya;
+        // si una jornada se reparte en dos días: 'vie 11 y sáb 12 dic'.
+        const formatoFecha = (iso, opciones = { weekday: 'short', day: 'numeric', month: 'short' }) => {
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-            if (!m) return iso || '';
-            return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+            return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es', opciones).replace(/\./g, '') : null;
+        };
+        const diasJornada = j => [...new Set(CALENDARIO.filter(c => c.jornada === j && c.fecha).map(c => c.fecha))].sort();
+        function fechaJornada(j) {
+            const dias = diasJornada(j);
+            if (!dias.length) return '';
+            const fin = formatoFecha(dias[dias.length - 1]);
+            if (!fin) return dias[dias.length - 1];
+            return dias.length > 1 ? `${formatoFecha(dias[0], { weekday: 'short', day: 'numeric' })} y ${fin.replace(',', '')}` : fin;
         }
         const jornadaConFecha = j => nombreJornada(j) + (fechaJornada(j) ? ` · ${fechaJornada(j)}` : '');
 
@@ -8155,10 +8162,23 @@
             document.getElementById('zonas-leyenda').innerHTML = (FMT.zonas || []).map(z =>
                 `<span class="flex items-center"><span class="w-3 h-3 rounded-full ${ZONA_ESTILOS[z.estilo]?.punto || 'bg-gray-400'} mr-2"></span><span class="text-gray-700 font-semibold">${esc(z.etiqueta)}</span></span>`).join('');
 
+            const aviso = document.getElementById('clasificacion-aviso');
             if (!HAY_GRUPOS) {
-                const aviso = document.getElementById('clasificacion-aviso');
                 aviso.textContent = 'La tabla se ordena cuando se jueguen los primeros partidos.';
                 aviso.classList.remove('hidden');
+            } else {
+                // La tabla ya cuenta los cruces con partidos sin resultado (por jugar o pendientes).
+                let enJuego = 0;
+                Object.entries(PARTIDOS_J).forEach(([j, ms]) => {
+                    if (+j > J_GRUPOS) return;
+                    const cruces = {};
+                    ms.forEach(m => { const k = `${m.homeSel}|${m.awaySel}`; (cruces[k] = cruces[k] || []).push(m.is_scheduled); });
+                    enJuego += Object.values(cruces).filter(v => v.includes(true) && v.includes(false)).length;
+                });
+                if (enJuego) {
+                    aviso.textContent = `Tabla provisoria: ${enJuego === 1 ? 'hay 1 cruce' : `hay ${enJuego} cruces`} con partidos sin resultado.`;
+                    aviso.classList.remove('hidden');
+                }
             }
 
             const body = document.getElementById('classification-table-body');
@@ -8212,10 +8232,11 @@
                 // Jornada sin partidos de clubes cargados: se muestra el cruce de selecciones del calendario.
                 h2.textContent = 'Calendario';
                 titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA ? ' (Próxima)' : '');
+                const diaPrincipal = diasJornada(jNum).slice(-1)[0];
                 list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
                     <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
                         <div class="flex-1 min-w-0 text-left text-base font-semibold text-gray-800 truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
-                        <div class="w-12 shrink-0 text-center text-sm font-extrabold uppercase text-blue-600">vs</div>
+                        <div class="w-16 shrink-0 text-center"><div class="text-sm font-extrabold uppercase text-blue-600">vs</div>${c.fecha && c.fecha !== diaPrincipal ? `<div class="text-[10px] text-gray-400 leading-tight">${formatoFecha(c.fecha) || esc(c.fecha)}</div>` : ''}</div>
                         <div class="flex-1 min-w-0 text-right text-base font-semibold text-gray-800 truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
                     </div>`).join('');
                 return;
@@ -8232,17 +8253,27 @@
             });
 
             list.innerHTML = Object.values(groups).map(g => {
-                let wH = 0, wA = 0, gH = 0, gA = 0, sched = false;
+                let wH = 0, wA = 0, gH = 0, gA = 0, pend = 0;
                 g.ms.forEach(m => {
-                    if (m.is_scheduled) sched = true;
+                    if (m.is_scheduled) pend++;
                     else {
                         gH += m.gl; gA += m.gv;
                         if (m.gl > m.gv) wH++; else if (m.gv > m.gl) wA++;
                     }
                 });
+                const jugados = g.ms.length - pend;
+                const sched = jugados === 0;                // todavía no se jugó ninguno
+                const parcial = pend > 0 && jugados > 0;    // jornada en dos días: cruce a medio jugar
                 const head = sched ? 'vs' : `${wH} - ${wA}`;
-                const sub = sched ? 'Próximo Partido' : `Goles: ${gH}-${gA}`;
-                const color = sched ? 'text-blue-600' : (wH > wA ? 'text-green-700' : (wA > wH ? 'text-red-700' : 'text-gray-800'));
+                const fechaCruce = (CALENDARIO.find(c => c.jornada === jNum && c.local === g.h && c.visit === g.v) || {}).fecha;
+                const otroDia = fechaCruce && fechaCruce !== diasJornada(jNum).slice(-1)[0] ? formatoFecha(fechaCruce) : null;
+                // 'pendiente' lo marca el script cuando ya leyó el día del cruce y el partido no estaba
+                // (no se jugó en su fecha; se resuelve a mano). Si no, todavía está por jugarse.
+                const pendientes = g.ms.filter(m => m.is_scheduled && m.pendiente).length;
+                const vencido = pend > 0 && pendientes === pend;
+                const sub = sched ? (vencido ? 'Pendiente' : (otroDia || 'Próximo Partido'))
+                    : (parcial ? `${vencido ? 'Pendiente' : 'En juego'} · ${jugados} de ${g.ms.length}` : `Goles: ${gH}-${gA}`);
+                const color = sched ? 'text-blue-600' : (parcial ? 'text-amber-600' : (wH > wA ? 'text-green-700' : (wA > wH ? 'text-red-700' : 'text-gray-800')));
 
                 return `
                 <div class="break-inside-avoid mb-4 border border-gray-200 rounded-lg overflow-hidden shadow-sm bg-white">
@@ -8262,7 +8293,7 @@
                             <div class="flex items-center justify-between text-xs text-gray-600 bg-white border border-gray-100 rounded px-3 py-2 shadow-sm">
                                 <span class="flex-1 text-left truncate">${esc(m.local)}</span>
                                 <span class="w-16 text-center font-mono font-bold shrink-0 ${m.is_scheduled ? 'text-blue-500' : (m.gl > m.gv ? 'text-green-600' : (m.gv > m.gl ? 'text-red-600' : 'text-gray-500'))}">
-                                    ${m.is_scheduled ? 'vs' : m.gl + '-' + m.gv}
+                                    ${m.is_scheduled ? (m.pendiente ? 'pend.' : 'vs') : m.gl + '-' + m.gv}
                                 </span>
                                 <span class="flex-1 text-right truncate">${esc(m.visit)}</span>
                             </div>`).join('')}
