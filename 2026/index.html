@@ -3468,7 +3468,7 @@
    "visit": "Yugoslavia"
   }
  ],
- "generado": "11/12/2026 08:14"
+ "generado": "11/12/2026 10:25"
 }</script>
     <script>
         // ===================================================================
@@ -3864,7 +3864,10 @@
         let sortedJornadas = [];
         let currentJornadaIndex = 0;
 
-        function renderResults() {
+        // opciones.fixture: la jornada como calendario (partidos de clubes sin resultados),
+        // para la imagen 'calendario.png' que arma generar_imagenes.py.
+        function renderResults(opciones = {}) {
+            const fixture = !!opciones.fixture;
             const list = document.getElementById('match-results-list');
             const titleEl = document.getElementById('current-jornada-title');
             const prev = document.getElementById('prev-btn'), next = document.getElementById('next-btn');
@@ -3879,11 +3882,11 @@
                 return;
             }
 
-            const matches = PARTIDOS_J[jNum] || [];
+            const matches = (PARTIDOS_J[jNum] || []).map(m => fixture ? { ...m, is_scheduled: true, pendiente: false } : m);
             if (!matches.length) {
                 // Jornada sin partidos de clubes cargados: se muestra el cruce de selecciones del calendario.
                 h2.textContent = 'Calendario';
-                titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA ? ' (Próxima)' : '');
+                titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA && !fixture ? ' (Próxima)' : '');
                 const diaPrincipal = diasJornada(jNum).slice(-1)[0];
                 list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
                     <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
@@ -3895,7 +3898,7 @@
             }
             const isNext = matches.every(m => m.is_scheduled);
             h2.textContent = isNext ? 'Calendario' : 'Resultados';
-            titleEl.textContent = isNext ? `${jornadaConFecha(jNum)} (Próximo)` : jornadaConFecha(jNum);
+            titleEl.textContent = isNext && !fixture ? `${jornadaConFecha(jNum)} (Próximo)` : jornadaConFecha(jNum);
 
             const groups = {};
             matches.forEach(m => {
