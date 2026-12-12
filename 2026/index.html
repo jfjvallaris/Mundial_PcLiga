@@ -145,6 +145,7 @@
                 <div id="match-results-list" class="columns-1 gap-4 md:columns-[20rem]">
                     <p class="text-center text-gray-500">Cargando resultados...</p>
                 </div>
+                <p id="results-nota" class="hidden mt-1 text-xs text-gray-400 text-center">res.: resultado otorgado por resolución (el partido no se jugó)</p>
             </section>
 
         </main>
@@ -2955,12 +2956,12 @@
   },
   {
    "local": "Meristem U",
-   "gl": null,
-   "gv": null,
+   "gl": 0,
+   "gv": 3,
    "visit": "Werewolves",
    "jornada": 1,
-   "is_scheduled": true,
-   "pendiente": true
+   "is_scheduled": false,
+   "resolucion": true
   },
   {
    "local": "Parleste FC",
@@ -3469,7 +3470,7 @@
    "visit": "Yugoslavia"
   }
  ],
- "generado": "12/12/2026 07:46"
+ "generado": "12/12/2026 11:25"
 }</script>
     <script>
         // ===================================================================
@@ -3870,6 +3871,8 @@
         function renderResults(opciones = {}) {
             const fixture = !!opciones.fixture;
             const list = document.getElementById('match-results-list');
+            const nota = document.getElementById('results-nota');
+            nota.classList.add('hidden');
             const titleEl = document.getElementById('current-jornada-title');
             const prev = document.getElementById('prev-btn'), next = document.getElementById('next-btn');
             prev.disabled = currentJornadaIndex >= sortedJornadas.length - 1;
@@ -3883,7 +3886,7 @@
                 return;
             }
 
-            const matches = (PARTIDOS_J[jNum] || []).map(m => fixture ? { ...m, is_scheduled: true, pendiente: false } : m);
+            const matches = (PARTIDOS_J[jNum] || []).map(m => fixture ? { ...m, is_scheduled: true, pendiente: false, resolucion: false } : m);
             if (!matches.length) {
                 // Jornada sin partidos de clubes cargados: se muestra el cruce de selecciones del calendario.
                 h2.textContent = 'Calendario';
@@ -3898,6 +3901,7 @@
                 return;
             }
             const isNext = matches.every(m => m.is_scheduled);
+            if (matches.some(m => m.resolucion)) nota.classList.remove('hidden');
             h2.textContent = isNext ? 'Calendario' : 'Resultados';
             titleEl.textContent = isNext && !fixture ? `${jornadaConFecha(jNum)} (Próximo)` : jornadaConFecha(jNum);
 
@@ -3949,7 +3953,7 @@
                             <div class="flex items-center justify-between text-xs text-gray-600 bg-white border border-gray-100 rounded px-3 py-2 shadow-sm">
                                 <span class="flex-1 text-left truncate">${esc(m.local)}</span>
                                 <span class="w-16 text-center font-mono font-bold shrink-0 ${m.is_scheduled ? 'text-blue-500' : (m.gl > m.gv ? 'text-green-600' : (m.gv > m.gl ? 'text-red-600' : 'text-gray-500'))}">
-                                    ${m.is_scheduled ? (m.pendiente ? 'pend.' : 'vs') : m.gl + '-' + m.gv}
+                                    ${m.is_scheduled ? (m.pendiente ? 'pend.' : 'vs') : m.gl + '-' + m.gv}${m.resolucion ? '<sup class="ml-0.5 font-sans font-normal text-[9px] text-gray-400" title="Otorgado por resolución">res.</sup>' : ''}
                                 </span>
                                 <span class="flex-1 text-right truncate">${esc(m.visit)}</span>
                             </div>`).join('')}
