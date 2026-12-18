@@ -150,6 +150,26 @@
 
         </main>
 
+        <!-- El Mundial ilustrado: aparece solo si la edición tiene ilustraciones -->
+        <section id="ilustrado-section" class="hidden bg-white p-4 sm:p-6 rounded-xl shadow-xl border border-gray-200 mb-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b pb-3 mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">El Mundial ilustrado</h2>
+                <p id="ilustrado-autor" class="text-sm text-gray-500"></p>
+            </div>
+            <figure class="max-w-2xl mx-auto">
+                <p id="ilustrado-etiqueta" class="text-sm font-bold text-gray-700 text-center mb-2"></p>
+                <button id="ilustrado-abrir" type="button" class="block w-full cursor-zoom-in" aria-label="Ver la ilustración en grande">
+                    <img id="ilustrado-img" alt="" class="block w-full h-auto rounded-lg shadow-md">
+                </button>
+                <figcaption class="flex items-center justify-center gap-1 mt-2 text-xs text-gray-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span class="sm:hidden">Tocá la imagen para verla en grande</span>
+                    <span class="hidden sm:inline">Hacé clic en la imagen para verla en grande</span>
+                </figcaption>
+            </figure>
+            <div id="ilustrado-tira" class="hidden mt-4 flex gap-2 overflow-x-auto pb-2 sm:justify-center"></div>
+        </section>
+
         <section id="selecciones-section" class="bg-white p-6 rounded-xl shadow-xl border border-gray-200 mb-8">
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b pb-3 mb-4">
                 <div>
@@ -172,6 +192,24 @@
         </footer>
     </div>
 
+    <!-- Visor a pantalla completa de El Mundial ilustrado -->
+    <div id="visor" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col" role="dialog" aria-modal="true" aria-label="El Mundial ilustrado">
+        <div class="flex items-center justify-between gap-3 px-3 py-2 text-white">
+            <span id="visor-etiqueta" class="text-sm font-semibold"></span>
+            <div class="flex items-center gap-3">
+                <a id="visor-original" target="_blank" rel="noopener" class="text-xs underline text-gray-300 hover:text-white">Abrir imagen</a>
+                <button id="visor-cerrar" type="button" aria-label="Cerrar" class="text-3xl leading-none px-2 hover:text-gray-300">&times;</button>
+            </div>
+        </div>
+        <div id="visor-area" class="flex-1 min-h-0 flex items-center justify-center px-2">
+            <img id="visor-img" alt="" class="max-w-full max-h-full object-contain select-none">
+        </div>
+        <div id="visor-nav" class="flex items-center justify-between px-3 py-3">
+            <button id="visor-prev" type="button" class="px-3 py-1 bg-white/15 text-white text-sm font-semibold rounded-lg hover:bg-white/25 disabled:opacity-30 disabled:cursor-not-allowed">&larr; Anterior</button>
+            <button id="visor-next" type="button" class="px-3 py-1 bg-white/15 text-white text-sm font-semibold rounded-lg hover:bg-white/25 disabled:opacity-30 disabled:cursor-not-allowed">Siguiente &rarr;</button>
+        </div>
+    </div>
+
     <script id="datos-mundial" type="application/json">{
  "edicion": {
   "titulo": "Mundial XXVI",
@@ -180,6 +218,7 @@
   "escudo": null,
   "estado": "en_juego",
   "palmares": null,
+  "ilustrador": "Montoya",
   "selecciones": [
    "Irlanda",
    "Finlandia",
@@ -4271,7 +4310,19 @@
    "visit": "Yugoslavia"
   }
  ],
- "generado": "16/12/2026 20:35"
+ "ilustrado": [
+  {
+   "archivo": "J03-previa.webp",
+   "jornada": 3,
+   "momento": "previa",
+   "n": 1,
+   "ancho": 1080,
+   "alto": 1151,
+   "src": "ilustrado/J03-previa.webp",
+   "mini": "ilustrado/mini/J03-previa.webp"
+  }
+ ],
+ "generado": "18/12/2026 19:34"
 }</script>
     <script>
         // ===================================================================
@@ -4915,6 +4966,110 @@
         }
 
         // ===================================================================
+        // EL MUNDIAL ILUSTRADO
+        // Ordenadas por momento (jornada, previa/post); se muestra la última.
+        // ===================================================================
+        const ILUSTRADO = DATA.ilustrado || [];
+        const MOMENTOS_ILU = { previa: 'Previa', post: 'Post-jornada' };
+        let iluActual = 0, visorActual = 0;
+
+        const etiquetaIlu = il => `${nombreJornada(il.jornada)} · ${MOMENTOS_ILU[il.momento] || il.momento}`;
+        const MOMENTOS_CORTOS_ILU = { previa: 'Previa', post: 'Post' };
+        const etiquetaCortaIlu = il => `J${il.jornada} · ${MOMENTOS_CORTOS_ILU[il.momento] || il.momento}`;
+
+        function mostrarIlustracion(i) {
+            iluActual = i;
+            const il = ILUSTRADO[i];
+            const img = document.getElementById('ilustrado-img');
+            img.src = il.src;
+            if (il.ancho) { img.width = il.ancho; img.height = il.alto; }
+            img.alt = `El Mundial ilustrado: ${etiquetaIlu(il)}`;
+            document.getElementById('ilustrado-etiqueta').textContent = etiquetaIlu(il);
+            document.querySelectorAll('#ilustrado-tira .ilu-mini').forEach(b => {
+                const activa = +b.dataset.i === i;
+                b.classList.toggle('border-blue-500', activa);
+                b.classList.toggle('border-transparent', !activa);
+                b.setAttribute('aria-current', activa);
+            });
+        }
+
+        function pintarVisor() {
+            const il = ILUSTRADO[visorActual];
+            const img = document.getElementById('visor-img');
+            img.src = il.src;
+            img.alt = `El Mundial ilustrado: ${etiquetaIlu(il)}`;
+            document.getElementById('visor-etiqueta').textContent = etiquetaIlu(il);
+            document.getElementById('visor-original').href = il.src;
+            document.getElementById('visor-prev').disabled = visorActual === 0;
+            document.getElementById('visor-next').disabled = visorActual === ILUSTRADO.length - 1;
+        }
+        function abrirVisor(i) {
+            visorActual = i;
+            pintarVisor();
+            document.getElementById('visor').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('visor-cerrar').focus();
+        }
+        function cerrarVisor() {
+            document.getElementById('visor').classList.add('hidden');
+            document.body.style.overflow = '';
+            mostrarIlustracion(visorActual);
+            document.getElementById('ilustrado-abrir').focus();
+        }
+        function moverVisor(d) {
+            const j = visorActual + d;
+            if (j < 0 || j >= ILUSTRADO.length) return;
+            visorActual = j;
+            pintarVisor();
+        }
+
+        function renderIlustrado() {
+            if (!ILUSTRADO.length) return;
+            document.getElementById('ilustrado-section').classList.remove('hidden');
+            if (ED.ilustrador) document.getElementById('ilustrado-autor').textContent = `por ${ED.ilustrador}`;
+
+            // Tira de miniaturas en orden (la última a la derecha), solo si hay más de una.
+            const tira = document.getElementById('ilustrado-tira');
+            if (ILUSTRADO.length > 1) {
+                tira.classList.remove('hidden');
+                tira.innerHTML = ILUSTRADO.map((il, i) => `
+                    <button type="button" data-i="${i}" class="ilu-mini shrink-0 w-24 sm:w-28 p-1 rounded-lg border-2 border-transparent hover:border-blue-300 text-center">
+                        <img src="${il.mini}" alt="" loading="lazy" class="block w-full h-auto rounded">
+                        <span class="block mt-1 text-[11px] leading-tight text-gray-600">${etiquetaCortaIlu(il)}</span>
+                    </button>`).join('');
+                tira.querySelectorAll('.ilu-mini').forEach(b => b.addEventListener('click', () => mostrarIlustracion(+b.dataset.i)));
+            }
+            mostrarIlustracion(ILUSTRADO.length - 1);
+            tira.scrollLeft = tira.scrollWidth;
+
+            document.getElementById('ilustrado-abrir').addEventListener('click', () => abrirVisor(iluActual));
+            document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+            document.getElementById('visor-prev').addEventListener('click', () => moverVisor(-1));
+            document.getElementById('visor-next').addEventListener('click', () => moverVisor(1));
+            if (ILUSTRADO.length < 2) document.getElementById('visor-nav').classList.add('invisible');
+            // Tocar fuera de la imagen cierra.
+            document.getElementById('visor-area').addEventListener('click', e => { if (e.target.id === 'visor-area') cerrarVisor(); });
+            document.addEventListener('keydown', e => {
+                if (document.getElementById('visor').classList.contains('hidden')) return;
+                if (e.key === 'Escape') cerrarVisor();
+                else if (e.key === 'ArrowLeft') moverVisor(-1);
+                else if (e.key === 'ArrowRight') moverVisor(1);
+            });
+            // En el teléfono: deslizar para pasar (no mientras se está ampliando con dos dedos).
+            const area = document.getElementById('visor-area');
+            let x0 = null, y0 = null;
+            area.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else { x0 = null; }
+            }, { passive: true });
+            area.addEventListener('touchend', e => {
+                if (x0 === null || (window.visualViewport && window.visualViewport.scale > 1.01)) { x0 = null; return; }
+                const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+                x0 = null;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) moverVisor(dx < 0 ? 1 : -1);
+            });
+        }
+
+        // ===================================================================
         // INICIO
         // ===================================================================
         function initializeApp() {
@@ -4931,6 +5086,7 @@
             renderEdiciones(DATA.ediciones);
             renderClasificacion(clasif);
             renderResults();
+            renderIlustrado();
             renderSelecciones(clasif);
 
             // Durante la fase de grupos la tabla va primero; en eliminatorias, el cuadro.
