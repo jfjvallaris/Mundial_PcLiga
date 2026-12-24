@@ -46,6 +46,24 @@
         .legend-indicator { width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; flex-shrink: 0; margin-top: 5px; }
         .legend-item strong { white-space: nowrap; margin-right: 4px; color: #1e293b; }
 
+        /* --- CRUCES PROVISORIOS --- */
+        .plegable > summary { list-style: none; cursor: pointer; }
+        .plegable > summary::-webkit-details-marker { display: none; }
+        .plegable > summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 0.75rem; }
+        .plegable[open] > summary .cruces-flecha { transform: rotate(180deg); }
+        .cuadro { display: grid; grid-template-columns: repeat(4, minmax(165px, 1fr)); gap: 0 28px; min-width: 750px; }
+        .cuadro-llaves { grid-template-rows: repeat(8, 1fr); }
+        .cuadro .bracket-cell { padding: 5px 0; }
+        .cuadro .team-name { color: #1e293b; }
+        .cuadro-fecha { font-size: 0.8rem; font-weight: 500; color: #475569; letter-spacing: 0; }
+        .cuadro .team-name.italic { font-style: normal; color: #64748b; }
+        #cruces-section .bracket-card { background: #fff; opacity: 1; border: 1px solid #e2e8f0 !important; }
+        /* Líneas que unen cada par de partidos con el de la ronda siguiente */
+        .cuadro .sube::after, .cuadro .baja::after { content: ''; position: absolute; left: 100%; width: 14px; border-right: 2px solid #cbd5e0; }
+        .cuadro .baja::after { top: calc(50% - 1px); bottom: 0; border-top: 2px solid #cbd5e0; }
+        .cuadro .sube::after { top: 0; bottom: calc(50% - 1px); border-bottom: 2px solid #cbd5e0; }
+        .cuadro .llega::before { content: ''; position: absolute; right: 100%; width: 14px; top: calc(50% - 1px); border-top: 2px solid #cbd5e0; }
+
         /* --- BANDERAS --- */
         .flag { display: inline-block; width: 1.35em; height: 0.9em; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); vertical-align: -0.1em; flex-shrink: 0; }
 
@@ -98,6 +116,35 @@
                 </div>
             </div>
         </section>
+
+        <!-- Relatos: aparece solo si la edición tiene. Va antes que todo lo que muestra resultados y no dice ninguno. -->
+        <details id="relatos-section" class="plegable hidden bg-white rounded-xl shadow-xl border border-gray-200 mb-8">
+            <summary class="flex items-center justify-between gap-3 px-6 py-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800">🎙️ Relatos</h2>
+                    <p class="text-sm text-gray-600 mt-1">Escuchá o leé los partidos sin ver antes el resultado</p>
+                </div>
+                <svg class="cruces-flecha transition-transform w-6 h-6 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <div class="px-4 sm:px-6 pb-6">
+                <div id="relatos-lista"></div>
+                <p class="mt-4 text-xs text-gray-500">Los goles y las ocasiones salen de los partidos de los clubes; las jugadas son inventadas. Voces generadas por computadora.</p>
+            </div>
+        </details>
+
+        <details id="cruces-section" class="plegable hidden bg-white rounded-xl shadow-xl border border-gray-200 mb-8">
+            <summary class="flex items-center justify-between gap-3 px-6 py-4">
+                <h2 id="cruces-titulo" class="text-xl sm:text-2xl font-bold text-gray-800"></h2>
+                <svg class="cruces-flecha transition-transform w-6 h-6 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <div class="px-4 sm:px-6 pb-6">
+                <p id="cruces-nota" class="text-sm text-gray-600 mb-4 px-2 sm:px-0"></p>
+                <div class="bracket-wrapper" style="padding-top: 0">
+                    <div id="cruces-rondas" class="cuadro bracket-header"></div>
+                    <div id="cruces-grid" class="cuadro cuadro-llaves"></div>
+                </div>
+            </div>
+        </details>
 
         <main id="main-grid" class="grid grid-cols-1 lg:grid-cols-8 gap-8 mb-8">
 
@@ -244,6 +291,73 @@
   "formato": {
    "descripcion": "Liga de 6 jornadas con clasificación única. Cada cruce de selecciones se juega entre sus 5 clubes titulares.",
    "jornadas_grupos": 6,
+   "clasifican": 16,
+   "orden_cruces": [
+    1,
+    8,
+    4,
+    5,
+    3,
+    6,
+    7,
+    2
+   ],
+   "nota_fase_final": "Ida y vuelta, menos la final. El mejor clasificado juega la vuelta en casa.",
+   "desempate": "prorroga_penales_vuelta",
+   "tercer_puesto": true,
+   "nombres_jornadas": {
+    "7": "Octavos - Ida",
+    "8": "Octavos - Vuelta",
+    "9": "Cuartos - Ida",
+    "10": "Cuartos - Vuelta",
+    "11": "Semis - Ida",
+    "12": "Semis - Vuelta",
+    "13": "Final"
+   },
+   "fases": {
+    "octavos": {
+     "jornadas": [
+      7,
+      8
+     ],
+     "tipo": "ida_vuelta",
+     "fechas": [
+      "2027-01-02",
+      "2027-01-06"
+     ]
+    },
+    "cuartos": {
+     "jornadas": [
+      9,
+      10
+     ],
+     "tipo": "ida_vuelta",
+     "fechas": [
+      "2027-01-09",
+      "2027-01-13"
+     ]
+    },
+    "semis": {
+     "jornadas": [
+      11,
+      12
+     ],
+     "tipo": "ida_vuelta",
+     "fechas": [
+      "2027-01-16",
+      "2027-01-20"
+     ]
+    },
+    "final": {
+     "jornadas": [
+      13
+     ],
+     "tipo": "unico",
+     "fechas": [
+      "2027-01-23"
+     ]
+    }
+   },
    "zonas": []
   },
   "id": "2026"
@@ -4741,9 +4855,2767 @@
    "alto": 1600,
    "src": "ilustrado/J04-previa.jpg?v=92739255",
    "mini": "ilustrado/mini/J04-previa.webp?v=92739255"
+  },
+  {
+   "archivo": "J04-post.jpeg",
+   "jornada": 4,
+   "momento": "post",
+   "n": 1,
+   "ancho": 728,
+   "alto": 1593,
+   "src": "ilustrado/J04-post.jpeg?v=41ab4444",
+   "mini": "ilustrado/mini/J04-post.webp?v=41ab4444"
   }
  ],
- "generado": "23/12/2026 08:43"
+ "relatos": [
+  {
+   "jornada": 4,
+   "local": "España",
+   "visit": "Irlanda",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Arranca el partido y, ojo, que la primera es de Irlanda. Galvan XIII la pone larga, la persigue Velez,",
+       false
+      ],
+      [
+       "le gana la posición a Gran Canaria, se mete en el área, la cruza,",
+       false
+      ],
+      [
+       "¡al palo! ¡Al palo, cuando España todavía se estaba colocando!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Buenos días, España. Acá el despertador es irlandés.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Reacciona España. La toca Andalus, la aguanta Gran Canaria de espaldas, la deja para 4VKS,",
+       false
+      ],
+      [
+       "zurdazo desde la frontal, ¡y la rechaza el portero irlandés con los puños!",
+       false
+      ],
+      [
+       "Sigue España. Se va por la banda SrMortred, la pone al segundo palo, llega Talavera con todo a favor,",
+       false
+      ],
+      [
+       "¡y la manda a la grada!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Estaba a dos metros del arco, Talavera. La pelota todavía no bajó.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pero es que no la suelta España. Otra vez SrMortred, se la esconde a Mocasin, la filtra por dentro,",
+       false
+      ],
+      [
+       "se cuela Andalus entre dos irlandeses, sale el portero, la toca antes que él...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de España!",
+       true
+      ],
+      [
+       "¡Con la punta de la bota! Uno a cero para España, y no hemos llegado al veinte.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Irlanda la tira al palo y al ratito está perdiendo. Yo pediría hablar con un encargado.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "No se rinde Irlanda. Saca la falta SHOHOKU, muy tocada, al corazón del área, se eleva Rara Avis,",
+       false
+      ],
+      [
+       "cabezazo, ¡y vuela el portero español para sacarla de la misma escuadra!",
+       false
+      ],
+      [
+       "Contesta SrMortred, que recorta hacia dentro, que busca el palo largo,",
+       false
+      ],
+      [
+       "¡se va fuera por nada, por nada!",
+       false
+      ],
+      [
+       "Pasada la media hora, el balón es español. Combinan Talavera y Gran Canaria, de lado a lado, sin prisa,",
+       false
+      ],
+      [
+       "y de repente la aceleran, taconazo de Andalus, aparece 4VKS en el punto de penalti...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de España! ¡Qué jugada!",
+       true
+      ],
+      [
+       "¡Veinte toques, y el último a la red! Dos a cero, en el treinta y cinco.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Galvan XIII es el seleccionador de Irlanda y está ahí adentro, corriendo atrás de la pelota. No sé cuál de los dos trabajos le está costando más.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y puede caer el tercero, que Talavera se ha quedado solo, completamente solo,",
+       false
+      ],
+      [
+       "¡y se la para el portero con el pecho!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Van dos de Talavera. Ya le está tomando cariño al arquero.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se estira Irlanda antes del descanso, la conduce Velez, la abre para Mocasin,",
+       false
+      ],
+      [
+       "disparo duro, abajo, ¡la saca el portero español con el pie!",
+       false
+      ],
+      [
+       "Y así nos vamos al vestuario, con Irlanda preguntándose qué más tiene que hacer.",
+       false
+      ],
+      [
+       "Vuelve España igual que se fue. Falta en la frontal, la coloca 4VKS, toma carrera,",
+       false
+      ],
+      [
+       "¡al larguero! ¡Cómo ha sonado eso!",
+       false
+      ],
+      [
+       "Irlanda no consigue despejar, la recoge Andalus en la banda, la pone tensa al primer palo,",
+       false
+      ],
+      [
+       "se adelanta SrMortred, se adelanta a todos...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de España!",
+       true
+      ],
+      [
+       "¡De espuela la ha metido! Tres a cero, en el cincuenta y tres, y esto empieza a ser una fiesta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "mesqunclub ya se sentó, cruzó las piernas y pidió la cuenta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Baja el ritmo España, pero sigue corriendo cuando toca. Se escapa Andalus, encara,",
+       false
+      ],
+      [
+       "la pica por encima del portero, ¡y también por encima del larguero!",
+       false
+      ],
+      [
+       "Irlanda quiere al menos el suyo. Insiste SHOHOKU por la izquierda, centro raso, la caza Rara Avis,",
+       false
+      ],
+      [
+       "¡se la saca Gran Canaria cuando ya entraba!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Cuatro llegadas claras y ninguna adentro. Irlanda tiene el arcoíris, pero hoy le falta el arco.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Últimos diez minutos. La tiene Talavera, que quiere el suyo, que lleva todo el partido buscándolo, se perfila,",
+       false
+      ],
+      [
+       "¡y la estrella en el lateral de la red! ¡Medio estadio la ha cantado!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "No, no, no. A Talavera llévenlo a que lo curen de palabra, porque esto no es normal.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Minuto ochenta y nueve, última del partido. La pelea Gran Canaria en la línea de fondo, la saca de donde no había nada, atrás, para Talavera,",
+       false
+      ],
+      [
+       "a la cuarta, Talavera, a la cuarta...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol, gol! ¡Gol de España! ¡Gol de Talavera!",
+       true
+      ],
+      [
+       "¡Por fin! ¡Se lo merecía como nadie! Se acabó: España cuatro, Irlanda cero.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Ahora no lo aguanta nadie. Va a decir que las otras tres fueron para estudiar al arquero.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-espana-irlanda.mp3?v=aa354f4c",
+   "segundos": 210
+  },
+  {
+   "jornada": 4,
+   "local": "Rumanía",
+   "visit": "Finlandia",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Sin tiempo para sentarse. Saca Rumanía, la ponen larga Los Boliches, la persigue Burela,",
+       false
+      ],
+      [
+       "la empalma sin dejarla caer, ¡y el portero finlandés la manda a córner!",
+       false
+      ],
+      [
+       "Contesta Finlandia a la carrera. Trivium roba, levanta la cabeza, mete el pase entre líneas, y flaret,",
+       false
+      ],
+      [
+       "mano a mano, ¡se la tapa el portero rumano con la rodilla!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Van ocho minutos y ya trabajaron los dos arqueros. A este ritmo hay que pagarles horas extra.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Que no para, que no para. Ituteam la descuelga, la deja atrás para oviedopool,",
+       false
+      ],
+      [
+       "desde fuera del área, ¡rozando la cruceta!",
+       false
+      ],
+      [
+       "Y en la otra portería se ha quedado solo Xomi, solo, tiene hasta tiempo de elegir,",
+       false
+      ],
+      [
+       "¡y elige mal! ¡Fuera!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Xomi es el seleccionador de Rumanía. Si esa la erra otro, lo saca. Como fue él, lo va a analizar en frío.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Cero a cero, y parece mentira. Córner para Finlandia, lo toca flaret en corto, la cuelga, se levanta Zebiya,",
+       false
+      ],
+      [
+       "¡la saca Burela sobre la línea, con la cabeza!",
+       false
+      ],
+      [
+       "Sale Rumanía a la contra, CHEEKS por la izquierda, centro pasado, la esperan Los Choches,",
+       false
+      ],
+      [
+       "volea, ¡y la revientan contra el poste!",
+       false
+      ],
+      [
+       "Se ha vuelto loco el partido. La recoge CHEEKS en la frontal, amaga, se la acomoda,",
+       false
+      ],
+      [
+       "rosca al palo largo, ¡se estira el portero finlandés y la saca con las uñas!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿Qué desayunaron estos arqueros? Quiero lo mismo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Aprieta Finlandia antes del descanso. Aparece otra vez flaret, se inventa un túnel, se mete hasta dentro,",
+       false
+      ],
+      [
+       "¡y se le va arriba cuando ya levantaba los brazos!",
+       false
+      ],
+      [
+       "Una más. Falta lateral de oviedopool, barullo en el área, le queda a Ituteam,",
+       false
+      ],
+      [
+       "¡rebota en una espalda y se marcha a córner!",
+       false
+      ],
+      [
+       "Y el árbitro dice que a descansar. Nueve ocasiones, ningún gol.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Nueve. OVYM FC tiene una cara en el banco que da ganas de llevarle un tecito.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Segunda parte, y lo mismo. Pared de Los Boliches con Los Choches,",
+       false
+      ],
+      [
+       "disparo a bocajarro, ¡el portero, otra vez el portero finlandés!",
+       false
+      ],
+      [
+       "Y al otro lado, falta para Finlandia. La coloca oviedopool, mira la barrera, mira la portería,",
+       false
+      ],
+      [
+       "¡al larguero! ¡La barrera ni se ha enterado!",
+       false
+      ],
+      [
+       "Ya no hay centro del campo, esto es un patio de colegio. Arranca CHEEKS, deja atrás a Trivium,",
+       false
+      ],
+      [
+       "¡cruzada, muy cruzada!",
+       false
+      ],
+      [
+       "Responde Zebiya de cabeza, en el punto de penalti, sin nadie que le moleste,",
+       false
+      ],
+      [
+       "¡a las manos! ¡A las manos del portero!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Yo ya no miro más a los delanteros. Miro a los arqueros y aplaudo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pasamos del setenta. Xomi baja a buscarla, arrastra a dos, la deja correr para CHEEKS,",
+       false
+      ],
+      [
+       "se la pone en la derecha, encara al portero, esta vez no se precipita, espera...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Rumanía! ¡Gol de Rumanía!",
+       true
+      ],
+      [
+       "¡Por fin uno, a la tercera que tenía CHEEKS! Uno a cero para Rumanía, y no quedan ni veinte minutos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿Vieron que la red se movía? Yo ya pensaba que era una pared pintada.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se echa encima Finlandia, y deja el campo entero a su espalda. Se va Xomi, se va solo, puede sentenciar,",
+       false
+      ],
+      [
+       "¡y se la para! ¡Se la para el portero finlandés en un vuelo imposible!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Dos veces solo, el seleccionador. Dos. Mañana la charla técnica la da otro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Queda vida. Trivium la cuelga desde la derecha, la peina Ituteam, la tiene flaret a dos metros,",
+       false
+      ],
+      [
+       "¡la toca mal y se pasea por toda la línea sin entrar!",
+       false
+      ],
+      [
+       "Se acaba, se acaba. Minuto noventa, la última, el portero finlandés la lanza al cielo del área rumana, la baja Zebiya con el pecho,",
+       false
+      ],
+      [
+       "la pierde, la recupera, la toca atrás,",
+       false
+      ],
+      [
+       "la pide flaret, la tiene flaret...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Finlandia! ¡En el noventa! ¡Gol de Finlandia!",
+       true
+      ],
+      [
+       "¡Lo ha vuelto a hacer! ¡Empató a España en el último suspiro y empata a Rumanía en el último suspiro! Uno a uno, y final.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "OVYM FC, maestro, una cosita: los goles también valen antes del noventa.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-rumania-finlandia.mp3?v=6cea28a6",
+   "segundos": 197
+  },
+  {
+   "jornada": 4,
+   "local": "Colombia",
+   "visit": "Paraguay",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Sale mandona Colombia desde el primer minuto. La mueve Melilla, la cambia de orilla, la recibe Envigado,",
+       false
+      ],
+      [
+       "derechazo lejano, ¡y la bloca el portero paraguayo, abajo, sin rebote!",
+       false
+      ],
+      [
+       "Paraguay espera, y sale en tres pases. Tenerife, iguasitges, y de primeras para Diplo,",
+       false
+      ],
+      [
+       "¡que la estrella contra el cuerpo del portero colombiano!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Colombia tiene la pelota y Paraguay tiene las ideas. Así arrancan los dolores de cabeza.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues no lo ha escuchado Colombia. Pierde el balón en la salida, lo roba Barderos, la mete a la espalda de la defensa,",
+       false
+      ],
+      [
+       "se escapa VodkaLimon, no lo coge nadie, no lo coge nadie,",
+       false
+      ],
+      [
+       "levanta la cabeza, la coloca...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Paraguay!",
+       true
+      ],
+      [
+       "¡Primera que toca en el área, y a la red! Golpea Paraguay, cero a uno, en el dieciséis.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "VodkaLimon entró suave y pegó de golpe. Como corresponde.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Le ha dolido a Colombia. Se va arriba Phoenix, recibe de GuaCaMaYoS, se gira en una baldosa,",
+       false
+      ],
+      [
+       "¡y la escupe el poste!",
+       false
+      ],
+      [
+       "Y Paraguay, a lo suyo, a la contra. Diplo por dentro, iguasitges por fuera,",
+       false
+      ],
+      [
+       "rosca con la derecha, ¡la desvía el portero colombiano a mano cambiada!",
+       false
+      ],
+      [
+       "Es un ir y venir. Centro de Lost2dRiver, la engancha GuaCaMaYoS en el aire,",
+       false
+      ],
+      [
+       "¡de chilena!, ¡y se va fuera! ¡Qué lástima, con lo bonita que era!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Por la pirueta le pongo un nueve. Por la puntería, que se presente en marzo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Llama Colombia a la puerta, y llama cada vez más fuerte. Melilla gana la línea de fondo, la pone atrás, la despeja mal Tenerife,",
+       false
+      ],
+      [
+       "le cae a Lost2dRiver, controla, se hace sitio...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Colombia!",
+       true
+      ],
+      [
+       "¡Rasa y pegada al palo! Uno a uno en el treinta y cinco, y a empezar otra vez.",
+       false
+      ],
+      [
+       "Y casi le da la vuelta antes del descanso. Envigado, en el balcón del área,",
+       false
+      ],
+      [
+       "¡por arriba! ¡Por muy poquito!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "ZARAGOZA tiene quince minutos de vestuario para que Paraguay se acuerde de cómo iba ganando.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Vuelven los dos, y avisa Paraguay. Falta muy escorada, todos esperan el centro, y Barderos la pega directa,",
+       false
+      ],
+      [
+       "¡la saca el portero colombiano casi con el codo!",
+       false
+      ],
+      [
+       "Se salva Colombia, y sale como un rayo. La lleva Lost2dRiver, pisa el área, se la guarda, se la guarda, y se la da a Phoenix,",
+       false
+      ],
+      [
+       "que la toca con el interior...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Colombia! ¡Le ha dado la vuelta!",
+       true
+      ],
+      [
+       "¡Remontada! Dos a uno para Colombia, en el cincuenta y tres, y la firma el propio seleccionador.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Phoenix, como el ave: renació de las cenizas. Y encima se felicitó solo, porque el técnico es él.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Paraguay se tiene que abrir. La recibe Diplo, se saca a dos de encima,",
+       false
+      ],
+      [
+       "¡y la manda a las nubes!",
+       false
+      ],
+      [
+       "Y cada pérdida paraguaya es media ocasión de Colombia. Sale Lost2dRiver disparado,",
+       false
+      ],
+      [
+       "vaselina, ¡y se queda en el techo de la red!",
+       false
+      ],
+      [
+       "Pero no afloja Colombia. Envigado la pelea, la gana, se la cede a GuaCaMaYoS, que viene de cara,",
+       false
+      ],
+      [
+       "le pega con el alma...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Colombia! ¡Qué zapatazo!",
+       true
+      ],
+      [
+       "¡Se ha colado por toda la escuadra! Tres a uno, en el setenta y uno.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Esa no la saca el arquero ni subido a una escalera.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Paraguay ya no encuentra a nadie. La tienen Melilla y Phoenix, la duermen, se van pasando los minutos.",
+       false
+      ],
+      [
+       "Hasta que Envigado se cansa de tanta siesta y acelera,",
+       false
+      ],
+      [
+       "¡le pega mordida, y llega mansa a las manos del portero!",
+       false
+      ],
+      [
+       "No importa, vuelve a intentarlo. Minuto ochenta y nueve, saque de banda rápido de Melilla, se despista la defensa paraguaya, se planta solo Envigado,",
+       false
+      ],
+      [
+       "regatea al portero, la empuja...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Colombia! ¡El cuarto!",
+       true
+      ],
+      [
+       "Y con ese se acabó. Colombia cuatro, Paraguay uno.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "ZARAGOZA, un consejo de amigo: para la próxima, VodkaLimon de entrada y también de postre.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-colombia-paraguay.mp3?v=c8cc0c6e",
+   "segundos": 199
+  },
+  {
+   "jornada": 4,
+   "local": "Portugal",
+   "visit": "Alemania",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Gran ambiente, y Alemania que no pide permiso. Primer córner del partido, lo pone CASPA, se eleva Lubeck,",
+       false
+      ],
+      [
+       "cabezazo, ¡y se marcha acariciando el larguero!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "En el banco alemán, El Tigre ya está caminando de una punta a la otra. Que alguien le abra la jaula.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Responde Portugal. FC Algeciras la pisa, la esconde, encuentra a InterStar entre dos,",
+       false
+      ],
+      [
+       "media vuelta, ¡y la atrapa el portero alemán en dos tiempos!",
+       false
+      ],
+      [
+       "Se pelea cada metro en el centro del campo, Luismi contra Puskas, San Anton contra Pinet. Y en esas, un error,",
+       false
+      ],
+      [
+       "un pase atrás que se queda corto, lo huele CASPA, llega antes que el portero...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Alemania!",
+       true
+      ],
+      [
+       "¡La única que ha tenido, y para dentro! Cero a uno, gana Alemania, en el diecisiete.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Portugal se descuidó un segundo y le apareció la caspa en el hombro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Quiere más Alemania. Català se asocia con Lubeck, pisa el área,",
+       false
+      ],
+      [
+       "disparo seco, ¡el portero portugués, con los pies!",
+       false
+      ],
+      [
+       "Y sigue. Puskas, desde la esquina del área, le pega con mucho efecto,",
+       false
+      ],
+      [
+       "¡se envenena, se envenena, y pega en la cruceta!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Ese palo es portugués. Lo revisé recién: tiene pasaporte.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y ahora viene Werewolves, que es seleccionador y es delantero, que baja a buscarla a su propio campo,",
+       false
+      ],
+      [
+       "se va de uno, se va de dos, le salen tres, ya está en la frontal,",
+       false
+      ],
+      [
+       "se la prepara, le pega...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Portugal! ¡Golazo de Portugal!",
+       true
+      ],
+      [
+       "¡Se ha cruzado el campo él solo! Uno a uno, en el treinta y cuatro, y se cae el estadio.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Había luna llena y nadie le avisó a Alemania.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se ha crecido. Otra vez Werewolves, se la pide a San Anton, la recibe en carrera,",
+       false
+      ],
+      [
+       "¡y se la saca el portero alemán con la cara! ¡Con la cara!",
+       false
+      ],
+      [
+       "Acaba la primera parte con Alemania arriba. La cuelga Català, la caza Pinet,",
+       false
+      ],
+      [
+       "de volea, ¡a la segunda bandeja!",
+       false
+      ],
+      [
+       "Descanso. Uno a uno, y sin un minuto de respiro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "El Tigre dio la charla en el vestuario. Los rugidos se escucharon desde acá.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues ha debido de ser buena, porque vuelve Alemania con el cuchillo entre los dientes. Presiona, roba, la tiene Català,",
+       false
+      ],
+      [
+       "¡se le escapa por un palmo!",
+       false
+      ],
+      [
+       "Y no le da ni aire a Portugal. Vuelve a robar Pinet, la toca al hueco, y ahí está otra vez Català,",
+       false
+      ],
+      [
+       "un toque para controlar, otro para definir...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Alemania!",
+       true
+      ],
+      [
+       "¡A la tercera ha sido! Uno a dos, en el cincuenta y cuatro, manda otra vez Alemania.",
+       false
+      ],
+      [
+       "Se vuelca Portugal. Luismi la mete en el área, hay un barullo, la engancha InterStar,",
+       false
+      ],
+      [
+       "¡se la encuentra el portero alemán en la barriga!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Esa no la atajó: se la entregaron a domicilio.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y claro, detrás no queda nadie. Se va Puskas, con medio campo por delante,",
+       false
+      ],
+      [
+       "¡se le hace de noche! ¡La echa fuera!",
+       false
+      ],
+      [
+       "Pero Alemania ha olido el hueco. Contra de manual, CASPA para Pinet, Pinet para Lubeck, todo al primer toque...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Alemania!",
+       true
+      ],
+      [
+       "¡Tres pases, y a la red! Uno a tres, en el setenta y dos, y Portugal que mira al suelo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Eso lo ensayan dormidos. Yo pestañeé y ya estaban festejando.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Ahora Alemania esconde el balón. Lo toca, lo duerme, lo vuelve a tocar, y Portugal corre detrás.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "El Tigre se sentó por primera vez en todo el partido. Ya no caza: hace la digestión.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues le falta el postre. Minuto ochenta y ocho, Lubeck que encuentra a Puskas, que esta vez no se lo piensa,",
+       false
+      ],
+      [
+       "la cruza, la cruza...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Alemania! ¡El cuarto de Alemania!",
+       true
+      ],
+      [
+       "Y ya no hay tiempo para más. Final: Portugal uno, Alemania cuatro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Con ese nombre, Puskas, una tenías que meter. Si no, te hacían cambiar el documento.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-portugal-alemania.mp3?v=8e4b2c8c",
+   "segundos": 198
+  },
+  {
+   "jornada": 4,
+   "local": "Francia",
+   "visit": "Bélgica",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Francia y Bélgica, vecinos de toda la vida, y hoy no se prestan ni el azúcar. La primera es belga. ZOZO la abre a la derecha, la controla Greta,",
+       false
+      ],
+      [
+       "disparo cruzado, ¡y mete la manopla el portero francés!",
+       false
+      ],
+      [
+       "Despierta Francia a balón parado. La pone Box Lunch al área, salta CP Monte más que nadie,",
+       false
+      ],
+      [
+       "¡y se le va junto al poste, con el portero ya vencido!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Francia tiene dos seleccionadores y los dos están jugando, O Mapelli y Box Lunch. Cuando uno pide un cambio, el otro se lo discute.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se pone seria Bélgica. ZOZO la pincha por encima de la defensa, la duerme Batet con el pecho,",
+       false
+      ],
+      [
+       "ya está dentro del área, se la cambia de pierna, sienta a O Mapelli...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Bélgica!",
+       true
+      ],
+      [
+       "¡Qué manera de parar el tiempo! Cero a uno, en el dieciocho, y Bélgica por delante.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Lo sentó a O Mapelli. ¡Al seleccionador! En mi barrio, después de eso, te volvés caminando.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y pudo caer otro. Princess, que se ha colado por la izquierda,",
+       false
+      ],
+      [
+       "¡se le va el remate al segundo anfiteatro!",
+       false
+      ],
+      [
+       "Le cuesta a Francia. La tocan Cassuals y CP Monte, la vuelven a tocar, no encuentran la puerta.",
+       false
+      ],
+      [
+       "Hasta que la encuentra añuroc al. Se descuelga por la banda, tira la pared con Box Lunch,",
+       false
+      ],
+      [
+       "se la devuelven al primer toque, está dentro, está solo...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Francia! ¡Ha empatado Francia!",
+       true
+      ],
+      [
+       "¡Primera que tiene, primera que mete! Uno a uno, en el treinta y cuatro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿añuroc al? Leelo al revés, hermano, y vas a ver de dónde salió semejante delantero.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Antes del descanso avisa otra vez Batet, de falta directa,",
+       false
+      ],
+      [
+       "por encima de la barrera, ¡y la saca volando el portero francés!",
+       false
+      ],
+      [
+       "Al vestuario, con uno a uno.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "En el vestuario francés hay dos charlas técnicas a la vez. Los jugadores eligen la que más les gusta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues han debido de elegir mal, porque la segunda parte es belga desde el principio. Princess se asocia con Batet, la pide Greta en el área,",
+       false
+      ],
+      [
+       "recorta, vuelve a recortar, ya no queda nadie de pie...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Bélgica!",
+       true
+      ],
+      [
+       "¡Los ha dejado a todos en el suelo! Uno a dos, en el cincuenta y dos, y otra vez manda Bélgica.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Joint Boys y Squirrel, los seleccionadores belgas, se abrazan en el banco. Ellos pueden: no tienen que correr.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Quiere cerrarlo Greta. Arranca desde atrás, aguanta la carga de Cassuals,",
+       false
+      ],
+      [
+       "¡y la revienta contra el larguero! ¡Todavía vibra!",
+       false
+      ],
+      [
+       "No sale Francia de su campo. Princess la pone al área, se pasea, no la toca nadie, y en el segundo palo,",
+       false
+      ],
+      [
+       "en el segundo palo aparece TINTIN...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Bélgica!",
+       true
+      ],
+      [
+       "¡A puerta vacía! Uno a tres, y quedan veinte minutos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Todo el partido desaparecido, TINTIN, y aparece justo ahí. Caso resuelto, y sin el perrito.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Francia no se entrega. Se la guisa él solo Cassuals,",
+       false
+      ],
+      [
+       "le pega de lejos, ¡y el portero belga la saca a córner con dos dedos!",
+       false
+      ],
+      [
+       "Se va el partido, llega el noventa, y Francia sigue empujando. Rechaza ZOZO, la recoge CP Monte, la devuelve al área,",
+       false
+      ],
+      [
+       "se la encuentra Cassuals, de espaldas, se revuelve...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Francia!",
+       true
+      ],
+      [
+       "¡Recorta Francia! ¡Corren a por el balón, lo llevan al centro, pero mira el reloj el árbitro, y pita! ¡Se acabó! Francia dos, Bélgica tres.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Dos seleccionadores en la cancha, y entre los dos no patearon ni una vez al arco. Y eso que se podían poner donde quisieran.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-francia-belgica.mp3?v=113e6088",
+   "segundos": 184
+  },
+  {
+   "jornada": 4,
+   "local": "Dinamarca",
+   "visit": "Suecia",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Duelo nórdico, y The Cannibal que sale con hambre. Primera que huele, se la lleva puesta,",
+       false
+      ],
+      [
+       "¡y la repele el portero danés!",
+       false
+      ],
+      [
+       "Y la segunda, casi sin respirar. Centro de Águilas, llega lanzado otra vez The Cannibal,",
+       false
+      ],
+      [
+       "¡no le acierta al bocado! ¡Fuera!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Siete minutos y ya se comió dos. Goles, digo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Quiere salir Dinamarca. Floren Team la saca jugada, la cede a Kamchatka, que pisa terreno sueco,",
+       false
+      ],
+      [
+       "latigazo, ¡y la desvía el portero de Suecia!",
+       false
+      ],
+      [
+       "Pero es que no se le puede dejar. R. Zurbanita la pierde en el centro del campo, la roba Raudex, la sirve al área,",
+       false
+      ],
+      [
+       "y ahí está el de siempre, The Cannibal...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Suecia!",
+       true
+      ],
+      [
+       "¡Se lo ha zampado! Cero a uno, y llevamos dieciséis minutos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Provecho. Que alguien le acerque una servilleta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Manda Suecia. Combina Nomadas con SD Brion, la suelta para Raudex,",
+       false
+      ],
+      [
+       "de primeras, ¡alta!",
+       false
+      ],
+      [
+       "Se asoma Dinamarca. La pelea VamosLega, se queda con ella, se mete en el área,",
+       false
+      ],
+      [
+       "puntera, ¡y la para el portero sueco sin saber muy bien cómo!",
+       false
+      ],
+      [
+       "Contesta Nomadas, que no tiene casa fija, que lo mismo aparece por la izquierda que por la derecha,",
+       false
+      ],
+      [
+       "¡se estrella en el poste!",
+       false
+      ],
+      [
+       "Y vuelve Suecia, que es una ola detrás de otra. Centro de The Cannibal, se levanta Águilas en el segundo palo,",
+       false
+      ],
+      [
+       "se queda en el aire, no baja, no baja...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Suecia!",
+       true
+      ],
+      [
+       "¡Cabezazo picado, al rincón! Cero a dos, en el treinta y seis.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Se llama Águilas y lo marcaron por abajo. ¿Qué esperaban?",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se anima hasta el seleccionador. SD Brion, que juega y dirige, que se incorpora desde atrás,",
+       false
+      ],
+      [
+       "¡por encima de todo! ¡Hasta de la publicidad!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "En el pizarrón esa siempre entra.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Descanso. Gana Suecia por dos, y Dinamarca no ha encontrado todavía dónde agarrarse.",
+       false
+      ],
+      [
+       "La segunda empieza como acabó la primera. Nomadas, que arranca en carrera, que la cruza,",
+       false
+      ],
+      [
+       "¡y la salva Floren Team metiendo la puntera!",
+       false
+      ],
+      [
+       "Vuelve a salir Dinamarca y vuelve a perderla. Raudex la ve clara, pase largo, de cuarenta metros, y Nomadas la baja con el exterior,",
+       false
+      ],
+      [
+       "qué control, qué control, se va hacia el portero...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Suecia! ¡Qué barbaridad!",
+       true
+      ],
+      [
+       "¡Ese control hay que verlo otra vez! Cero a tres, en el cincuenta y tres.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Nomadas acampó en el área danesa y ya colgó la ropa.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Dinamarca juega por el orgullo. Ribe se va por fuera, le pega,",
+       false
+      ],
+      [
+       "¡rozando la base del poste!",
+       false
+      ],
+      [
+       "Raudex, al otro lado, con todo el tiempo del mundo,",
+       false
+      ],
+      [
+       "¡se la regala al portero!",
+       false
+      ],
+      [
+       "Y Kamchatka quiere dar ejemplo, que para eso es el seleccionador danés. Falta en la frontal,",
+       false
+      ],
+      [
+       "la mete por el hueco, ¡y saca una mano increíble el portero sueco!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Es como en el TEG: podés aguantar toda la noche en Kamchatka, pero la partida se define en otro lado.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pudo hacer el cuarto Águilas, en una contra,",
+       false
+      ],
+      [
+       "¡se la quita el portero danés en la última zancada!",
+       false
+      ],
+      [
+       "Y cuando ya nadie lo esperaba, minuto ochenta y ocho, la cuelga VamosLega, la deja muerta Kamchatka, viene Ribe desde atrás,",
+       false
+      ],
+      [
+       "viene Ribe...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Dinamarca!",
+       true
+      ],
+      [
+       "¡El de la honra! Y no da tiempo a más. Final: Dinamarca uno, Suecia tres.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Lo festejaron como una final. Déjenlos, es lo único que quedó en el plato después de The Cannibal.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-dinamarca-suecia.mp3?v=017cf3b6",
+   "segundos": 174
+  },
+  {
+   "jornada": 4,
+   "local": "Bulgaria",
+   "visit": "Corea",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "No ha dado tiempo ni a mirar las alineaciones. Se escapa jionde, encara,",
+       false
+      ],
+      [
+       "¡y la tapa el portero búlgaro en la salida!",
+       false
+      ],
+      [
+       "Contesta Bulgaria. Girona la cambia de banda, la baja Zipo 10,",
+       false
+      ],
+      [
+       "le pega con el empeine, ¡y el portero coreano, seguro, abajo!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Atentos, que el seleccionador de Bulgaria está en la cancha: el DON. Y al DON le gustan las ofertas que no se pueden rechazar.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "De momento las rechaza todas Corea. Y vuelve jionde, que le ha cogido el gusto a esa banda,",
+       false
+      ],
+      [
+       "¡la cruza demasiado!",
+       false
+      ],
+      [
+       "Ahora sí, aparece el DON. Vigo Palace, se hace el silencio, avanza, le abren paso,",
+       false
+      ],
+      [
+       "busca el palo largo, ¡y se la rechaza el portero coreano!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Al DON no se le rechaza nada, pibe. Ese arquero, esta noche, que mire abajo de la sábana antes de acostarse.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues ni se inmuta Corea. La mueve La elite, la filtra Pilsen, y jionde, que se va, que se va,",
+       false
+      ],
+      [
+       "que regatea al portero, que no tiene ángulo, que se lo inventa...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Corea!",
+       true
+      ],
+      [
+       "¡A la tercera que tenía! Cero a uno, en el dieciocho.",
+       false
+      ],
+      [
+       "Reacciona Bulgaria con SASIJAINKO, que se planta en la frontal,",
+       false
+      ],
+      [
+       "¡arriba! ¡Se le ha ido arriba!",
+       false
+      ],
+      [
+       "Y Pilsen, en la otra portería, con mucha espuma,",
+       false
+      ],
+      [
+       "¡y con poca fuerza! ¡A las manos!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "La tiró tibia. Con ese nombre, es pecado.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Sigue el acoso. Pto Sagunto abre el campo, la toca La elite, la deja correr, y entra Parleste como un tren...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Corea!",
+       true
+      ],
+      [
+       "¡Derechazo, y ni la ha visto el portero! Cero a dos, en el treinta y cuatro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Gonlo pide reunión urgente de la familia. En el banderín del córner, que es más discreto.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y la familia responde. Saque de esquina de Zipo 10, cabezazo de MANJULA,",
+       false
+      ],
+      [
+       "¡la saca jionde de debajo del larguero!",
+       false
+      ],
+      [
+       "Acaba la primera parte con La elite probando desde muy lejos,",
+       false
+      ],
+      [
+       "¡a un metro del palo!",
+       false
+      ],
+      [
+       "Vuelta del descanso, y más de lo mismo. Otra vez jionde por su banda, otra vez hasta dentro,",
+       false
+      ],
+      [
+       "¡y otra vez se topa con el portero búlgaro!",
+       false
+      ],
+      [
+       "Insiste Corea. Parleste levanta la cabeza, ve a La elite en la media luna,",
+       false
+      ],
+      [
+       "se la pone en el pie, le pega con clase...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Corea! ¡Qué preciosidad!",
+       true
+      ],
+      [
+       "¡Por encima de todos, al ángulo! Cero a tres, en el cincuenta y dos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "A esa pelota no la toquen más. La enmarcan y la cuelgan.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Bulgaria tira de orgullo. Girona se saca un zurdazo,",
+       false
+      ],
+      [
+       "¡qué parada del portero coreano!",
+       false
+      ],
+      [
+       "Parleste pudo hacer el cuarto en la siguiente contra,",
+       false
+      ],
+      [
+       "¡solo, y se le va larga!",
+       false
+      ],
+      [
+       "Y también Pto Sagunto, que es el seleccionador coreano y llega desde atrás,",
+       false
+      ],
+      [
+       "¡cabezazo fuera!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Lindo duelo de seleccionadores: Pto Sagunto contra el DON. Los dos con botines, los dos sin gol.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues uno lo va a arreglar ahora mismo. Pase de Pilsen entre tres piernas, y Pto Sagunto,",
+       false
+      ],
+      [
+       "que la controla, que la mira, que la mima...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Corea! ¡El cuarto de Corea!",
+       true
+      ],
+      [
+       "Cero a cuatro, en el setenta y dos, y el duelo de los seleccionadores ya tiene dueño.",
+       false
+      ],
+      [
+       "Busca Bulgaria el del honor. SASIJAINKO otra vez, se abre hueco, dispara,",
+       false
+      ],
+      [
+       "¡al poste! ¡Hoy no quiere entrar!",
+       false
+      ],
+      [
+       "Y la última es de Pilsen, casi sin querer,",
+       false
+      ],
+      [
+       "¡se la queda el portero búlgaro!",
+       false
+      ],
+      [
+       "Y no hay más. Se acabó: Bulgaria cero, Corea cuatro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "El DON ya se subió al auto negro. No dio declaraciones. Mandó decir que son negocios, que no es nada personal.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-bulgaria-corea.mp3?v=85e54d08",
+   "segundos": 183
+  },
+  {
+   "jornada": 4,
+   "local": "Rusia",
+   "visit": "Argentina",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Rusia contra Argentina, y al comentarista me lo han traído hoy con la bufanda puesta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿Qué bufanda? Yo soy imparcial. ¡Vamos, todavía!",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues ya la tiene Tradis, que es seleccionador argentino y delantero, que se la prepara,",
+       false
+      ],
+      [
+       "¡arriba! ¡Por encima del larguero!",
+       false
+      ],
+      [
+       "Y Argentina otra vez. Espanyol por la derecha, la pone al primer palo, se adelanta DeportivoHur,",
+       false
+      ],
+      [
+       "¡la desvía el portero ruso!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Merecíamos. Merecían, quise decir. Merecían.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Sale Rusia. La lleva Rointe, la toca para kanpest, que le pega según le viene,",
+       false
+      ],
+      [
+       "¡y se le va ajustada!",
+       false
+      ],
+      [
+       "Aprieta Argentina. Roba Narón, se la deja a Tradis, amaga el disparo, la pincha a la espalda de Almenar, y DeportivoHur,",
+       false
+      ],
+      [
+       "la deja botar, una vez nada más...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Argentina!",
+       true
+      ],
+      [
+       "¡De empalme, cruzada, imposible! Cero a uno, en el diecisiete.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¡Golazo, golazo, golazo! Perdón. Buen remate, técnicamente correcto.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Tradis quiere el suyo, y se lo fabrica él, se va de Rointe, se va de Almenar,",
+       false
+      ],
+      [
+       "¡y se lo quita el portero!",
+       false
+      ],
+      [
+       "Avisa Rusia, que sigue viva. Sharkers, con los dientes fuera, gana la carrera,",
+       false
+      ],
+      [
+       "¡la caza mal, y saque de puerta!",
+       false
+      ],
+      [
+       "Y vuelve Tradis, van tres, se la acomoda, le pega,",
+       false
+      ],
+      [
+       "¡al palo! ¡Al mismísimo palo!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "FC.Petrus, que dirige con él, está en el banco haciéndose el que revisa unos papeles.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Falta en la frontal para Argentina. La pide Tradis, claro. Toma carrera,",
+       false
+      ],
+      [
+       "le pega por encima de la barrera, baja, baja...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Argentina! ¡Qué falta!",
+       true
+      ],
+      [
+       "¡A la cuarta, y a la escuadra! Cero a dos, en el treinta y cinco.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Yo no digo nada. No digo nada. Lloro por la alergia.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y casi cae otro. Narón, llegando desde atrás,",
+       false
+      ],
+      [
+       "¡le da con la espinilla! ¡Fuera!",
+       false
+      ],
+      [
+       "Y antes del descanso, DeportivoHur, a quemarropa,",
+       false
+      ],
+      [
+       "¡otra vez el portero ruso, que está salvando los muebles!",
+       false
+      ],
+      [
+       "Salen del vestuario, y a Rusia le han dado cuerda. La roba Almodovar, que es el seleccionador ruso, la mete arriba para Sharkers,",
+       false
+      ],
+      [
+       "¡la rechaza el portero argentino!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Tranquilos. Está todo controlado.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "No tanto. Córner para Rusia, la peina Rointe en el primer palo, se pasea por el área, y ahí hay un tiburón...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Rusia!",
+       true
+      ],
+      [
+       "¡Sharkers, de un mordisco! Uno a dos, en el cincuenta y cuatro, y hay partido.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Dije controlado. No dije por quién.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se lo cree Rusia. Almodovar pisa el área, se perfila,",
+       false
+      ],
+      [
+       "¡uy, lo que ha tenido! ¡Fuera por centímetros!",
+       false
+      ],
+      [
+       "Y sale Argentina, y otra vez Tradis,",
+       false
+      ],
+      [
+       "¡quinto disparo de Tradis, y a las manos!",
+       false
+      ],
+      [
+       "El partido pide un golpe, y lo da Argentina. GusanosButia se escurre por la banda, la pone rasa, y Espanyol, en la frontal,",
+       false
+      ],
+      [
+       "la acaricia...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Argentina!",
+       true
+      ],
+      [
+       "¡Al palo largo, despacito, como quien deja una carta! Uno a tres, en el setenta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¡Vamos! ¡Vamos! ¿Estamos al aire? Ah. Un gol importante para el desarrollo del encuentro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Espanyol quiere repetir, la engancha en el mismo sitio,",
+       false
+      ],
+      [
+       "¡esta vez se la saca Almenar!",
+       false
+      ],
+      [
+       "Y GusanosButia, que lleva el partido entero arrastrándose entre líneas,",
+       false
+      ],
+      [
+       "¡se le queda en el empeine y se marcha fuera!",
+       false
+      ],
+      [
+       "Y se acaba. Rusia uno, Argentina tres. Compañero, ya se puede quitar la bufanda.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿Qué bufanda? Esta es de mi abuela. Es celeste y blanca de casualidad.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-rusia-argentina.mp3?v=f692b323",
+   "segundos": 188
+  },
+  {
+   "jornada": 4,
+   "local": "Japón",
+   "visit": "Costa Rica",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Toca Costa Rica desde el saque. La reparte ikeryna, uno de sus dos seleccionadores, siempre a ras de césped. Se la da a Ciudad Sur, se la devuelve, y de pronto la rompe por el centro para Stralis,",
+       false
+      ],
+      [
+       "que le pega sin pararla, ¡y la saca el portero japonés, que estaba tapado!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Costa Rica metió a los dos seleccionadores en la cancha, ikeryna y Eresma. Se ahorró dos viáticos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Japón no se asusta. Roba Residuales, la conduce BerriTxarrak, la abre para tetoteam, que se mete por dentro, que se va quedando sin sitio,",
+       false
+      ],
+      [
+       "la toca con la puntera, ¡y pasa a medio metro del poste!",
+       false
+      ],
+      [
+       "Se juega a toda velocidad. Recupera Costa Rica, The Kies en largo, la peina Eresma, la persigue Stralis con dos japoneses encima,",
+       false
+      ],
+      [
+       "aguanta, aguanta, se los quita con el cuerpo, ya está en el área,",
+       false
+      ],
+      [
+       "le sale el portero...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Costa Rica!",
+       true
+      ],
+      [
+       "¡Se la ha metido entre las piernas! Cero a uno, en el diecisiete.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Caño al arquero. En el banco de Japón, Risitas acaba de dejar de hacerle honor al nombre.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Le toca remar a Japón. Montoya recibe de espaldas, se da la vuelta sobre Ciudad Sur, levanta la vista,",
+       false
+      ],
+      [
+       "disparo potente, al centro, ¡la despeja el portero tico con las dos manos!",
+       false
+      ],
+      [
+       "Costa Rica junta las líneas, se guarda, y Japón la mueve de un lado a otro buscando una grieta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Es como buscar las llaves con la luz cortada. Ya van a aparecer.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Estamos en el treinta y seis. tetoteam amaga con irse por fuera, la esconde, la pica por encima de todos, y Montoya que entra sin marca,",
+       false
+      ],
+      [
+       "la deja caer, la deja caer...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Japón! ¡Qué volea!",
+       true
+      ],
+      [
+       "¡El pase era de museo, y el remate también! Uno a uno, y otra vez todo igual.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿Vieron? Las llaves estaban en el segundo palo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y casi se va Costa Rica al vestuario por delante. La cuelga ikeryna, se queda Eresma con todo el portal abierto,",
+       false
+      ],
+      [
+       "¡y le pega al aire! ¡Le pega al aire, no me lo puedo creer!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Ese es el otro seleccionador. Con los nervios, le tiró a una mosca.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Descanso. Uno a uno, y nadie se ha levantado del asiento.",
+       false
+      ],
+      [
+       "Vuelve Eresma con la espina clavada. La pide en la banda, la pide por dentro, la pide en todas, y The Kies se la da entre tres,",
+       false
+      ],
+      [
+       "se gira, se va del primero, se apoya en Stralis, se la devuelve...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Costa Rica!",
+       true
+      ],
+      [
+       "¡Y esta vez le ha pegado al balón! Uno a dos, en el cincuenta y tres.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "La mosca, agradecida.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Otra vez a remar Japón. Centro de BerriTxarrak, la toca Residuales de cabeza hacia atrás, y llega Jager embalado,",
+       false
+      ],
+      [
+       "¡qué zambombazo! ¡Y qué mano del portero de Costa Rica!",
+       false
+      ],
+      [
+       "No baja los brazos. La tiene Jager en el costado, lo encierran, sale como puede, la cede atrás, y desde ahí, desde muy lejos, BerriTxarrak,",
+       false
+      ],
+      [
+       "que nadie le sale, que le pega...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Japón! ¡Desde la calle!",
+       true
+      ],
+      [
+       "¡Como un misil! Dos a dos, en el setenta y uno, y no hay corazón que lo aguante.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Risitas volvió a ser Risitas. Está abrazado al aguatero, que todavía no entiende por qué.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Entramos en el final, y ninguno se conforma. Ataca Japón, corta Ciudad Sur. Ataca Costa Rica, corta Residuales. Se miran los banquillos, mira el árbitro el reloj.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Yo el empate lo firmo ya. Presto la lapicera, si hace falta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Pues no firme todavía. Minuto noventa. Saque de banda de ikeryna, Stralis la prolonga, y el que llega es The Kies, que no había pisado el área en todo el partido,",
+       false
+      ],
+      [
+       "la baja con el pecho, se acomoda...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol, gol! ¡Gol de Costa Rica! ¡Gol de Costa Rica en el noventa!",
+       true
+      ],
+      [
+       "¡Y no hay tiempo ni para sacar de centro! ¡Qué locura! Se acabó: Japón dos, Costa Rica tres.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "The Kies, una hora y media guardándose para esto. Y a Risitas que alguien le devuelva la lapicera.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-japon-costa-rica.mp3?v=26fe08af",
+   "segundos": 208
+  },
+  {
+   "jornada": 4,
+   "local": "Brasil",
+   "visit": "Yugoslavia",
+   "parrafos": [
+    [
+     "R",
+     [
+      [
+       "Sale Yugoslavia sin complejos. ROLARJO mete la pierna, se la lleva, la reparte para William,",
+       false
+      ],
+      [
+       "desde la frontal, ¡y la detiene el portero brasileño!",
+       false
+      ],
+      [
+       "Brasil se lo toma con música. Drazycbull la pisa, Vosnaube de tacón, y Masaos,",
+       false
+      ],
+      [
+       "que busca la escuadra, ¡y encuentra la grada!",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Muy lindo el taquito. El arco está un poco más abajo, pero muy lindo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Vuelve Brasil, esta vez en serio. TrainingTime arranca desde la izquierda, se mete en diagonal,",
+       false
+      ],
+      [
+       "¡la saca el portero yugoslavo, estirándose como un gato!",
+       false
+      ],
+      [
+       "Yugoslavia no tiene tanta samba, pero llega. Berdica la pone, FERZA la remata,",
+       false
+      ],
+      [
+       "¡rebota en el portero, y se va por la línea de fondo!",
+       false
+      ],
+      [
+       "Toca Brasil, y toca, y vuelve a tocar.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "UDFurtaPeras, maestro, una consulta: ¿esto es un partido o una exhibición?",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y mientras Brasil se mira al espejo, la roba skuirlys 2.0, dos toques, la suelta a la carrera de FERZA,",
+       false
+      ],
+      [
+       "ahí va, ahí va, Drazycbull no lo alcanza...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Yugoslavia!",
+       true
+      ],
+      [
+       "¡Fuerte, abajo, sin contemplaciones! Cero a uno, en el treinta y cuatro.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "Uno bailaba y el otro le llevó la billetera.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Reacciona Brasil antes del descanso. Pared de NouBarris con Masaos, se abre para TrainingTime,",
+       false
+      ],
+      [
+       "¡al larguero, y fuera!",
+       false
+      ],
+      [
+       "Al descanso, gana Yugoslavia por la mínima.",
+       false
+      ],
+      [
+       "Y a la vuelta, el segundo golpe. Saque de esquina, la cuelga William, sale mal el portero brasileño, y Berdica,",
+       false
+      ],
+      [
+       "con toda la portería para él...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol! ¡Gol de Yugoslavia!",
+       true
+      ],
+      [
+       "¡De cabeza, y a placer! Cero a dos, en el cincuenta y dos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "En el banco yugoslavo, CLAUSAN ya está guardando los conos. Ojo, que falta un rato largo.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Se enfada Brasil. Se acabaron los tacones. NouBarris, directo, a la portería,",
+       false
+      ],
+      [
+       "¡qué bien la ha leído el portero yugoslavo!",
+       false
+      ],
+      [
+       "Ya no sale Yugoslavia de su campo. Vosnaube por un lado, Drazycbull por el otro, rechaza ROLARJO, rechaza Berdica, y la tercera le cae a TrainingTime,",
+       false
+      ],
+      [
+       "que la engancha según viene...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol! ¡Gol de Brasil!",
+       true
+      ],
+      [
+       "¡Por abajo, por el único sitio que había! Uno a dos, en el setenta y dos, y se levanta la gente.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "¿CLAUSAN? Los conos. Sacá los conos de vuelta.",
+       false
+      ]
+     ]
+    ],
+    [
+     "R",
+     [
+      [
+       "Y pudo matarlo Yugoslavia. skuirlys 2.0, en una contra, solo contra el mundo,",
+       false
+      ],
+      [
+       "¡se la para el portero de Brasil con la punta de la bota!",
+       false
+      ],
+      [
+       "Vive Brasil. Vive, y empuja. Minuto ochenta y nueve, Masaos que la pierde, que la vuelve a ganar, que la mete al área con lo que le queda,",
+       false
+      ],
+      [
+       "se la dejan a NouBarris, uno le tapa, otro le agarra,",
+       false
+      ],
+      [
+       "le da igual, le da igual...",
+       false
+      ],
+      [
+       "¡Gol, gol, gol, gol, gol! ¡Gol de Brasil! ¡Gol de Brasil!",
+       true
+      ],
+      [
+       "¡Lo empata en el ochenta y nueve! Y ya no hay más: Brasil dos, Yugoslavia dos.",
+       false
+      ]
+     ]
+    ],
+    [
+     "C",
+     [
+      [
+       "UDFurtaPeras le robó el partido a CLAUSAN en la puerta de casa. Y mirá que el nombre avisaba.",
+       false
+      ]
+     ]
+    ]
+   ],
+   "audio": "relatos/J04-brasil-yugoslavia.mp3?v=b968fc4a",
+   "segundos": 158
+  }
+ ],
+ "generado": "23/12/2026 22:26"
 }</script>
     <script>
         // ===================================================================
@@ -4762,6 +7634,7 @@
         const FASES = FMT.fases || {};
         const NOMBRES_J = FMT.nombres_jornadas || {};
         const HAY_CUADRO = Array.isArray(FMT.cuadro) && FMT.cuadro.length > 0;   // ¿la edición tiene fase final?
+        const CLASIFICAN = FMT.clasifican || 0;    // cuántas pasan de la liga: el 1º va con la última, el 2º con la anteúltima...
         const PLANTEL_FIJO = SELECCIONES.some(s => s.clubes.some(c => c.r));     // planteles con titulares/suplentes
 
         const ZONA_ESTILOS = {
@@ -4897,6 +7770,26 @@
             return { wA, wB, gA, gB, d };
         }
 
+        // Serie igualada en partidos ganados a los 90' (criterio 1). Criterios 2 a 6, solo con los partidos que
+        // definen (la vuelta, o el partido único): ganados en prórroga, ganados en penales, goles a los 90',
+        // goles en prórroga y goles en penales. Si falta cargar la prórroga o los penales de un empate, no se define.
+        function desempatar(partidos, tA, unico) {
+            const lado = (m, par) => getSel(m.local) === tA ? par : [par[1], par[0]];
+            const cargado = m => m.gl !== m.gv || (m.pro && (m.pro[0] !== m.pro[1] || (m.pen && m.pen[0] !== m.pen[1])));
+            if (!partidos.every(cargado)) return { falta: true };
+            const ganados = k => partidos.filter(m => m[k]).map(m => lado(m, m[k])).reduce((r, [a, b]) => [r[0] + (a > b), r[1] + (b > a)], [0, 0]);
+            const goles = f => partidos.map(m => lado(m, f(m) || [0, 0])).reduce((r, [a, b]) => [r[0] + a, r[1] + b], [0, 0]);
+            const criterios = [
+                ['prórroga', ganados('pro')],
+                ['penales', ganados('pen')],
+                [unico ? 'goles' : 'goles de la vuelta', goles(m => [m.gl, m.gv])],
+                ['goles en prórroga', goles(m => m.pro)],
+                ['goles en penales', goles(m => m.pen)],
+            ];
+            const define = criterios.find(([, [a, b]]) => a !== b);
+            return define ? { ganaA: define[1][0] > define[1][1], texto: `Def. ${define[0]} ${define[1].join('-')}` } : {};
+        }
+
         // A/B: { name: selección o null, label: texto si todavía no se conoce }
         function crearLlave(fase, clasif, A, B, etiqueta, opciones = {}) {
             const cfg = FASES[fase] || { jornadas: [], tipo: 'unico' };
@@ -4905,7 +7798,7 @@
             if (top.name && bot.name) {
                 const rTop = rankOf(top.name, clasif), rBot = rankOf(bot.name, clasif);
                 // Único: mejor ranking arriba. Ida y vuelta: peor ranking arriba.
-                if (unico ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
+                if (unico || opciones.mejorArriba ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
             }
 
             const cell = document.createElement('div');
@@ -4926,17 +7819,22 @@
             if (jugados.length) {
                 const s = statsSerie(jugados, top.name, bot.name);
                 const completa = cfg.jornadas.every(j => jugados.some(m => m.jornada === j)) && serie.every(jugado);
-                let ganador = null;
+                let ganador = null, def = null;
                 if (s.wA !== s.wB) ganador = s.wA > s.wB ? top.name : bot.name;
+                else if (opciones.criterios) {
+                    def = completa ? desempatar(jugados.filter(m => m.jornada === cfg.jornadas[cfg.jornadas.length - 1]), top.name, unico) : {};
+                    if (def.texto) ganador = def.ganaA ? top.name : bot.name;
+                }
                 else if (s.gA !== s.gB) ganador = s.gA > s.gB ? top.name : bot.name;
                 if (completa && ganador) {
                     res.winner = ganador;
                     res.loser = ganador === top.name ? bot.name : top.name;
                 }
                 let meta = unico ? `Goles: ${s.gA}-${s.gB}` : `Ida: ${s.d[0] || '-'} | Vta: ${s.d[1] || '-'}`;
-                if (!unico && s.wA === s.wB) meta = `<span class="text-red-500 font-bold text-xs">Def. Goles</span> ${meta}`;
+                if (def?.texto) meta = `<span class="text-red-600 font-bold">${def.texto}</span><br>${meta}`;
+                if (!unico && !opciones.criterios && s.wA === s.wB) meta = `<span class="text-red-500 font-bold text-xs">Def. Goles</span> ${meta}`;
                 if (!completa) meta = `<span class="text-blue-600 font-semibold">En juego</span> ${meta}`;
-                else if (!ganador) meta = `<span class="text-red-600 font-semibold">Desempate</span> ${meta}`;
+                else if (!ganador) meta = `<span class="text-red-600 font-semibold">${def?.falta ? 'Faltan prórroga y penales' : 'Desempate'}</span>${def ? '<br>' : ' '}${meta}`;
 
                 cell.innerHTML = `
                     <div class="bracket-card ${borde}${extra}${opciones.esFinal && res.winner ? ' champion' : ''}">
@@ -4952,7 +7850,7 @@
                     <div class="bracket-card tentative ${borde}${extra}">
                         <div class="team-row">${fila(top)}</div>
                         <div class="team-row">${fila(bot)}</div>
-                        <div class="meta-info">${esc(etiqueta)}</div>
+                        ${etiqueta ? `<div class="meta-info">${esc(etiqueta)}</div>` : ''}
                     </div>`;
             }
             return res;
@@ -5023,6 +7921,58 @@
             grid.appendChild(ter.el);
 
             return { campeon: fin.winner, subcampeon: fin.loser, tercero: ter.winner };
+        }
+
+        // Cuadro de la edición sin repesca: 1º-16º, 2º-15º... según la tabla de hoy. 'orden_cruces' dice cómo se ordenan de arriba a abajo.
+        function renderCruces(clasif) {
+            if (!CLASIFICAN || HAY_CUADRO || !HAY_GRUPOS || clasif.length < CLASIFICAN) return;
+            const jugados = {}, pendientes = {};
+            Object.entries(PARTIDOS_J).forEach(([j, ms]) => ms.forEach(m => {
+                (m.is_scheduled ? pendientes : jugados)[`${j}|${m.homeSel}|${m.awaySel}`] = true;
+            }));
+            const terminada = CALENDARIO.filter(c => c.jornada <= J_GRUPOS).every(c => {
+                const k = `${c.jornada}|${c.local}|${c.visit}`;
+                return jugados[k] && !pendientes[k];
+            });
+            document.getElementById('cruces-titulo').textContent = terminada ? '🏆 Fase final - Cruces' : '🏆 Fase final - Cruces provisorios';
+            document.getElementById('cruces-nota').textContent =
+                [terminada ? '' : 'Así quedaría si la liga terminara hoy.', FMT.nota_fase_final || ''].filter(Boolean).join(' ');
+            // Títulos de cada ronda, con sus fechas: '2 y 6 de enero'.
+            document.getElementById('cruces-rondas').innerHTML = [['octavos', 'OCTAVOS'], ['cuartos', 'CUARTOS'], ['semis', 'SEMIFINALES'], ['final', 'FINAL']].map(([fase, titulo]) => {
+                const fechas = FASES[fase]?.fechas || [];
+                const texto = fechas.map((f, i) => formatoFecha(f, i === fechas.length - 1 ? { day: 'numeric', month: 'long' } : { day: 'numeric' })).join(' y ');
+                return `<div class="header-item">${titulo}${texto ? `<div class="cuadro-fecha">${esc(texto)}</div>` : ''}</div>`;
+            }).join('');
+            const grid = document.getElementById('cruces-grid');
+            grid.innerHTML = '';
+            const orden = FMT.orden_cruces || Array.from({ length: CLASIFICAN / 2 }, (_, i) => i + 1);
+            const puesto = pos => ({ name: clasif[pos - 1].name, label: `${pos}º` });
+            let ronda = orden.map(pos => ({ fase: 'octavos', A: puesto(pos), B: puesto(CLASIFICAN + 1 - pos), nombre: `${pos}º-${CLASIFICAN + 1 - pos}º` }));
+            const perdedores = [];
+            ['cuartos', 'semis', 'final', null].forEach((siguiente, col) => {
+                const alto = 2 ** col, proxima = [];
+                const jugadas = ronda.map((x, i) => {
+                    const ll = crearLlave(x.fase, clasif, x.A, x.B, '', { esFinal: x.fase === 'final', mejorArriba: true, criterios: true });
+                    if (siguiente) ll.el.classList.add(i % 2 ? 'sube' : 'baja');
+                    if (col) ll.el.classList.add('llega');
+                    ll.el.style.gridColumn = col + 1;
+                    ll.el.style.gridRow = `${i * alto + 1} / span ${alto}`;
+                    grid.appendChild(ll.el);
+                    const label = { octavos: `Ganador ${x.nombre}`, cuartos: 'Ganador de cuartos', semis: 'Ganador de semifinal' }[x.fase];
+                    if (x.fase === 'semis') perdedores.push({ name: ll.loser, label: 'Perdedor de semifinal' });
+                    return { name: ll.winner, label };
+                });
+                if (!siguiente && FMT.tercer_puesto) {
+                    const ter = crearLlave('final', clasif, perdedores[0], perdedores[1], '', { mejorArriba: true, criterios: true });
+                    ter.el.insertAdjacentHTML('afterbegin', '<div class="header-item" style="margin-bottom: 6px">3ER PUESTO</div>');
+                    ter.el.style.gridColumn = 4;
+                    ter.el.style.gridRow = '7 / span 2';
+                    grid.appendChild(ter.el);
+                }
+                for (let i = 0; siguiente && i < jugadas.length; i += 2) proxima.push({ fase: siguiente, A: jugadas[i], B: jugadas[i + 1] });
+                ronda = proxima;
+            });
+            document.getElementById('cruces-section').classList.remove('hidden');
         }
 
         // ===================================================================
@@ -5491,6 +8441,43 @@
         }
 
         // ===================================================================
+        // RELATOS
+        // ===================================================================
+        function renderRelatos() {
+            const relatos = DATA.relatos || [];   // {jornada, local, visit, audio, segundos, parrafos: [[voz, [[texto, esGol]]]]}
+            if (!relatos.length) return;
+            const lista = document.getElementById('relatos-lista');
+            const duracion = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+            const parrafo = ([voz, trozos]) => `<p><strong class="${voz === 'R' ? 'text-blue-800' : 'text-teal-700'}">${voz === 'R' ? 'Relator' : 'Comentarista'}:</strong> ${
+                trozos.map(([texto, gol]) => gol ? `<strong>${esc(texto)}</strong>` : esc(texto)).join(' ')}</p>`;
+            const tarjeta = r => `
+                <article class="border border-gray-200 rounded-lg p-3 sm:p-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-semibold text-gray-800">${flagHtml(r.local)} ${esc(r.local)} – ${esc(r.visit)} ${flagHtml(r.visit)}</h3>
+                        ${r.audio ? `<span class="text-xs text-gray-500">${duracion(r.segundos)}</span>` : ''}
+                    </div>
+                    ${r.audio ? `<audio controls preload="none" src="${esc(r.audio)}" class="block w-full h-10 mt-3" aria-label="Relato de ${esc(r.local)} – ${esc(r.visit)}"></audio>` : ''}
+                    ${r.parrafos.length ? `<details class="mt-3">
+                        <summary class="text-sm font-medium text-blue-700 cursor-pointer">Leer el relato</summary>
+                        <div class="mt-3 space-y-3 text-sm leading-relaxed text-gray-700">${r.parrafos.map(parrafo).join('')}</div>
+                    </details>` : ''}
+                </article>`;
+            // Una jornada por bloque: la última abierta, las anteriores plegadas.
+            const jornadas = [...new Set(relatos.map(r => r.jornada))].sort((a, b) => b - a);
+            lista.innerHTML = jornadas.map((j, i) => `
+                <details class="mb-4" ${i ? '' : 'open'}>
+                    <summary class="mb-3 text-sm font-bold text-gray-700 cursor-pointer">${esc(jornadaConFecha(j))}</summary>
+                    <div class="grid gap-3 md:grid-cols-2 items-start">${relatos.filter(r => r.jornada === j).map(tarjeta).join('')}</div>
+                </details>`).join('');
+            // Un relato a la vez: al darle play a uno, se pausan los demás.
+            lista.addEventListener('play', e => lista.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); }), true);
+            const seccion = document.getElementById('relatos-section');
+            seccion.classList.remove('hidden');
+            // Enlace directo para compartir en el foro: .../2026/#relatos
+            if (location.hash === '#relatos') { seccion.open = true; seccion.scrollIntoView(); }
+        }
+
+        // ===================================================================
         // INICIO
         // ===================================================================
         function initializeApp() {
@@ -5505,6 +8492,8 @@
             const podio = renderBracket(clasif);
             renderCabecera(podio);
             renderEdiciones(DATA.ediciones);
+            renderRelatos();
+            renderCruces(clasif);
             renderClasificacion(clasif);
             renderResults();
             renderIlustrado();

@@ -46,6 +46,24 @@
         .legend-indicator { width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; flex-shrink: 0; margin-top: 5px; }
         .legend-item strong { white-space: nowrap; margin-right: 4px; color: #1e293b; }
 
+        /* --- CRUCES PROVISORIOS --- */
+        #cruces-section summary { list-style: none; cursor: pointer; }
+        #cruces-section summary::-webkit-details-marker { display: none; }
+        #cruces-section summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 0.75rem; }
+        #cruces-section[open] .cruces-flecha { transform: rotate(180deg); }
+        .cuadro { display: grid; grid-template-columns: repeat(4, minmax(165px, 1fr)); gap: 0 28px; min-width: 750px; }
+        .cuadro-llaves { grid-template-rows: repeat(8, 1fr); }
+        .cuadro .bracket-cell { padding: 5px 0; }
+        .cuadro .team-name { color: #1e293b; }
+        .cuadro-fecha { font-size: 0.8rem; font-weight: 500; color: #475569; letter-spacing: 0; }
+        .cuadro .team-name.italic { font-style: normal; color: #64748b; }
+        #cruces-section .bracket-card { background: #fff; opacity: 1; border: 1px solid #e2e8f0 !important; }
+        /* Líneas que unen cada par de partidos con el de la ronda siguiente */
+        .cuadro .sube::after, .cuadro .baja::after { content: ''; position: absolute; left: 100%; width: 14px; border-right: 2px solid #cbd5e0; }
+        .cuadro .baja::after { top: calc(50% - 1px); bottom: 0; border-top: 2px solid #cbd5e0; }
+        .cuadro .sube::after { top: 0; bottom: calc(50% - 1px); border-bottom: 2px solid #cbd5e0; }
+        .cuadro .llega::before { content: ''; position: absolute; right: 100%; width: 14px; top: calc(50% - 1px); border-top: 2px solid #cbd5e0; }
+
         /* --- BANDERAS --- */
         .flag { display: inline-block; width: 1.35em; height: 0.9em; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); vertical-align: -0.1em; flex-shrink: 0; }
 
@@ -98,6 +116,20 @@
                 </div>
             </div>
         </section>
+
+        <details id="cruces-section" class="hidden bg-white rounded-xl shadow-xl border border-gray-200 mb-8">
+            <summary class="flex items-center justify-between gap-3 px-6 py-4">
+                <h2 id="cruces-titulo" class="text-xl sm:text-2xl font-bold text-gray-800"></h2>
+                <svg class="cruces-flecha transition-transform w-6 h-6 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <div class="px-4 sm:px-6 pb-6">
+                <p id="cruces-nota" class="text-sm text-gray-600 mb-4 px-2 sm:px-0"></p>
+                <div class="bracket-wrapper" style="padding-top: 0">
+                    <div id="cruces-rondas" class="cuadro bracket-header"></div>
+                    <div id="cruces-grid" class="cuadro cuadro-llaves"></div>
+                </div>
+            </div>
+        </details>
 
         <main id="main-grid" class="grid grid-cols-1 lg:grid-cols-8 gap-8 mb-8">
 
@@ -7856,7 +7888,7 @@
  ],
  "calendario": [],
  "ilustrado": [],
- "generado": "18/12/2026 19:30"
+ "generado": "23/12/2026 17:57"
 }</script>
     <script>
         // ===================================================================
@@ -7875,6 +7907,7 @@
         const FASES = FMT.fases || {};
         const NOMBRES_J = FMT.nombres_jornadas || {};
         const HAY_CUADRO = Array.isArray(FMT.cuadro) && FMT.cuadro.length > 0;   // ¿la edición tiene fase final?
+        const CLASIFICAN = FMT.clasifican || 0;    // cuántas pasan de la liga: el 1º va con la última, el 2º con la anteúltima...
         const PLANTEL_FIJO = SELECCIONES.some(s => s.clubes.some(c => c.r));     // planteles con titulares/suplentes
 
         const ZONA_ESTILOS = {
@@ -8010,6 +8043,26 @@
             return { wA, wB, gA, gB, d };
         }
 
+        // Serie igualada en partidos ganados a los 90' (criterio 1). Criterios 2 a 6, solo con los partidos que
+        // definen (la vuelta, o el partido único): ganados en prórroga, ganados en penales, goles a los 90',
+        // goles en prórroga y goles en penales. Si falta cargar la prórroga o los penales de un empate, no se define.
+        function desempatar(partidos, tA, unico) {
+            const lado = (m, par) => getSel(m.local) === tA ? par : [par[1], par[0]];
+            const cargado = m => m.gl !== m.gv || (m.pro && (m.pro[0] !== m.pro[1] || (m.pen && m.pen[0] !== m.pen[1])));
+            if (!partidos.every(cargado)) return { falta: true };
+            const ganados = k => partidos.filter(m => m[k]).map(m => lado(m, m[k])).reduce((r, [a, b]) => [r[0] + (a > b), r[1] + (b > a)], [0, 0]);
+            const goles = f => partidos.map(m => lado(m, f(m) || [0, 0])).reduce((r, [a, b]) => [r[0] + a, r[1] + b], [0, 0]);
+            const criterios = [
+                ['prórroga', ganados('pro')],
+                ['penales', ganados('pen')],
+                [unico ? 'goles' : 'goles de la vuelta', goles(m => [m.gl, m.gv])],
+                ['goles en prórroga', goles(m => m.pro)],
+                ['goles en penales', goles(m => m.pen)],
+            ];
+            const define = criterios.find(([, [a, b]]) => a !== b);
+            return define ? { ganaA: define[1][0] > define[1][1], texto: `Def. ${define[0]} ${define[1].join('-')}` } : {};
+        }
+
         // A/B: { name: selección o null, label: texto si todavía no se conoce }
         function crearLlave(fase, clasif, A, B, etiqueta, opciones = {}) {
             const cfg = FASES[fase] || { jornadas: [], tipo: 'unico' };
@@ -8018,7 +8071,7 @@
             if (top.name && bot.name) {
                 const rTop = rankOf(top.name, clasif), rBot = rankOf(bot.name, clasif);
                 // Único: mejor ranking arriba. Ida y vuelta: peor ranking arriba.
-                if (unico ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
+                if (unico || opciones.mejorArriba ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
             }
 
             const cell = document.createElement('div');
@@ -8039,17 +8092,22 @@
             if (jugados.length) {
                 const s = statsSerie(jugados, top.name, bot.name);
                 const completa = cfg.jornadas.every(j => jugados.some(m => m.jornada === j)) && serie.every(jugado);
-                let ganador = null;
+                let ganador = null, def = null;
                 if (s.wA !== s.wB) ganador = s.wA > s.wB ? top.name : bot.name;
+                else if (opciones.criterios) {
+                    def = completa ? desempatar(jugados.filter(m => m.jornada === cfg.jornadas[cfg.jornadas.length - 1]), top.name, unico) : {};
+                    if (def.texto) ganador = def.ganaA ? top.name : bot.name;
+                }
                 else if (s.gA !== s.gB) ganador = s.gA > s.gB ? top.name : bot.name;
                 if (completa && ganador) {
                     res.winner = ganador;
                     res.loser = ganador === top.name ? bot.name : top.name;
                 }
                 let meta = unico ? `Goles: ${s.gA}-${s.gB}` : `Ida: ${s.d[0] || '-'} | Vta: ${s.d[1] || '-'}`;
-                if (!unico && s.wA === s.wB) meta = `<span class="text-red-500 font-bold text-xs">Def. Goles</span> ${meta}`;
+                if (def?.texto) meta = `<span class="text-red-600 font-bold">${def.texto}</span><br>${meta}`;
+                if (!unico && !opciones.criterios && s.wA === s.wB) meta = `<span class="text-red-500 font-bold text-xs">Def. Goles</span> ${meta}`;
                 if (!completa) meta = `<span class="text-blue-600 font-semibold">En juego</span> ${meta}`;
-                else if (!ganador) meta = `<span class="text-red-600 font-semibold">Desempate</span> ${meta}`;
+                else if (!ganador) meta = `<span class="text-red-600 font-semibold">${def?.falta ? 'Faltan prórroga y penales' : 'Desempate'}</span>${def ? '<br>' : ' '}${meta}`;
 
                 cell.innerHTML = `
                     <div class="bracket-card ${borde}${extra}${opciones.esFinal && res.winner ? ' champion' : ''}">
@@ -8065,7 +8123,7 @@
                     <div class="bracket-card tentative ${borde}${extra}">
                         <div class="team-row">${fila(top)}</div>
                         <div class="team-row">${fila(bot)}</div>
-                        <div class="meta-info">${esc(etiqueta)}</div>
+                        ${etiqueta ? `<div class="meta-info">${esc(etiqueta)}</div>` : ''}
                     </div>`;
             }
             return res;
@@ -8136,6 +8194,58 @@
             grid.appendChild(ter.el);
 
             return { campeon: fin.winner, subcampeon: fin.loser, tercero: ter.winner };
+        }
+
+        // Cuadro de la edición sin repesca: 1º-16º, 2º-15º... según la tabla de hoy. 'orden_cruces' dice cómo se ordenan de arriba a abajo.
+        function renderCruces(clasif) {
+            if (!CLASIFICAN || HAY_CUADRO || !HAY_GRUPOS || clasif.length < CLASIFICAN) return;
+            const jugados = {}, pendientes = {};
+            Object.entries(PARTIDOS_J).forEach(([j, ms]) => ms.forEach(m => {
+                (m.is_scheduled ? pendientes : jugados)[`${j}|${m.homeSel}|${m.awaySel}`] = true;
+            }));
+            const terminada = CALENDARIO.filter(c => c.jornada <= J_GRUPOS).every(c => {
+                const k = `${c.jornada}|${c.local}|${c.visit}`;
+                return jugados[k] && !pendientes[k];
+            });
+            document.getElementById('cruces-titulo').textContent = terminada ? '🏆 Fase final - Cruces' : '🏆 Fase final - Cruces provisorios';
+            document.getElementById('cruces-nota').textContent =
+                [terminada ? '' : 'Así quedaría si la liga terminara hoy.', FMT.nota_fase_final || ''].filter(Boolean).join(' ');
+            // Títulos de cada ronda, con sus fechas: '2 y 6 de enero'.
+            document.getElementById('cruces-rondas').innerHTML = [['octavos', 'OCTAVOS'], ['cuartos', 'CUARTOS'], ['semis', 'SEMIFINALES'], ['final', 'FINAL']].map(([fase, titulo]) => {
+                const fechas = FASES[fase]?.fechas || [];
+                const texto = fechas.map((f, i) => formatoFecha(f, i === fechas.length - 1 ? { day: 'numeric', month: 'long' } : { day: 'numeric' })).join(' y ');
+                return `<div class="header-item">${titulo}${texto ? `<div class="cuadro-fecha">${esc(texto)}</div>` : ''}</div>`;
+            }).join('');
+            const grid = document.getElementById('cruces-grid');
+            grid.innerHTML = '';
+            const orden = FMT.orden_cruces || Array.from({ length: CLASIFICAN / 2 }, (_, i) => i + 1);
+            const puesto = pos => ({ name: clasif[pos - 1].name, label: `${pos}º` });
+            let ronda = orden.map(pos => ({ fase: 'octavos', A: puesto(pos), B: puesto(CLASIFICAN + 1 - pos), nombre: `${pos}º-${CLASIFICAN + 1 - pos}º` }));
+            const perdedores = [];
+            ['cuartos', 'semis', 'final', null].forEach((siguiente, col) => {
+                const alto = 2 ** col, proxima = [];
+                const jugadas = ronda.map((x, i) => {
+                    const ll = crearLlave(x.fase, clasif, x.A, x.B, '', { esFinal: x.fase === 'final', mejorArriba: true, criterios: true });
+                    if (siguiente) ll.el.classList.add(i % 2 ? 'sube' : 'baja');
+                    if (col) ll.el.classList.add('llega');
+                    ll.el.style.gridColumn = col + 1;
+                    ll.el.style.gridRow = `${i * alto + 1} / span ${alto}`;
+                    grid.appendChild(ll.el);
+                    const label = { octavos: `Ganador ${x.nombre}`, cuartos: 'Ganador de cuartos', semis: 'Ganador de semifinal' }[x.fase];
+                    if (x.fase === 'semis') perdedores.push({ name: ll.loser, label: 'Perdedor de semifinal' });
+                    return { name: ll.winner, label };
+                });
+                if (!siguiente && FMT.tercer_puesto) {
+                    const ter = crearLlave('final', clasif, perdedores[0], perdedores[1], '', { mejorArriba: true, criterios: true });
+                    ter.el.insertAdjacentHTML('afterbegin', '<div class="header-item" style="margin-bottom: 6px">3ER PUESTO</div>');
+                    ter.el.style.gridColumn = 4;
+                    ter.el.style.gridRow = '7 / span 2';
+                    grid.appendChild(ter.el);
+                }
+                for (let i = 0; siguiente && i < jugadas.length; i += 2) proxima.push({ fase: siguiente, A: jugadas[i], B: jugadas[i + 1] });
+                ronda = proxima;
+            });
+            document.getElementById('cruces-section').classList.remove('hidden');
         }
 
         // ===================================================================
@@ -8618,6 +8728,7 @@
             const podio = renderBracket(clasif);
             renderCabecera(podio);
             renderEdiciones(DATA.ediciones);
+            renderCruces(clasif);
             renderClasificacion(clasif);
             renderResults();
             renderIlustrado();
