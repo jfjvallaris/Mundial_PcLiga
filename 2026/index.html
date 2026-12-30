@@ -70,6 +70,10 @@
         /* --- SELECCIONES --- */
         .club-hit { background-color: #fef9c3; }
         .sel-off .flag { filter: grayscale(1); opacity: 0.6; }
+        /* Recuadro de los tres primeros: oro, plata y bronce */
+        .sel-card.podio-1 { border-color: #d4a017; box-shadow: 0 0 0 3px #d4a017; }
+        .sel-card.podio-2 { border-color: #a3acb8; box-shadow: 0 0 0 3px #a3acb8; }
+        .sel-card.podio-3 { border-color: #b0713a; box-shadow: 0 0 0 3px #b0713a; }
     </style>
 </head>
 <body class="p-4 sm:p-8">
@@ -5737,6 +5741,102 @@
    "fecha": "2026-12-30",
    "local": "Rumanía",
    "visit": "Yugoslavia"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Japón",
+   "visit": "Suecia"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Francia",
+   "visit": "Costa Rica"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Bulgaria",
+   "visit": "España"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Brasil",
+   "visit": "Yugoslavia"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Finlandia",
+   "visit": "Corea"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Colombia",
+   "visit": "Alemania"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Irlanda",
+   "visit": "Argentina"
+  },
+  {
+   "jornada": 7,
+   "fecha": "2027-01-02",
+   "local": "Rumanía",
+   "visit": "Bélgica"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Suecia",
+   "visit": "Japón"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Costa Rica",
+   "visit": "Francia"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "España",
+   "visit": "Bulgaria"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Yugoslavia",
+   "visit": "Brasil"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Corea",
+   "visit": "Finlandia"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Alemania",
+   "visit": "Colombia"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Argentina",
+   "visit": "Irlanda"
+  },
+  {
+   "jornada": 8,
+   "fecha": "2027-01-06",
+   "local": "Bélgica",
+   "visit": "Rumanía"
   }
  ],
  "ilustrado": [
@@ -5799,6 +5899,26 @@
    "alto": 1492,
    "src": "ilustrado/J05-post.jpeg?v=e6a8ccfd",
    "mini": "ilustrado/mini/J05-post.webp?v=e6a8ccfd"
+  },
+  {
+   "archivo": "J06-previa.jpeg",
+   "jornada": 6,
+   "momento": "previa",
+   "n": 1,
+   "ancho": 864,
+   "alto": 1152,
+   "src": "ilustrado/J06-previa.jpeg?v=3cc3c363",
+   "mini": "ilustrado/mini/J06-previa.webp?v=3cc3c363"
+  },
+  {
+   "archivo": "J06-post.jpeg",
+   "jornada": 6,
+   "momento": "post",
+   "n": 1,
+   "ancho": 1080,
+   "alto": 1455,
+   "src": "ilustrado/J06-post.jpeg?v=63281780",
+   "mini": "ilustrado/mini/J06-post.webp?v=63281780"
   }
  ],
  "relatos": [
@@ -22803,7 +22923,7 @@
    "segundos": 229
   }
  ],
- "generado": "30/12/2026 07:27"
+ "generado": "30/12/2026 10:51"
 }</script>
     <script>
         // ===================================================================
@@ -22985,8 +23105,8 @@
             let top = A, bot = B;
             if (top.name && bot.name) {
                 const rTop = rankOf(top.name, clasif), rBot = rankOf(bot.name, clasif);
-                // Único: mejor ranking arriba. Ida y vuelta: peor ranking arriba.
-                if (unico || opciones.mejorArriba ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
+                // Único: mejor ranking arriba. Ida y vuelta: mejor ranking abajo, porque juega la vuelta de local.
+                if (unico ? rBot < rTop : rBot > rTop) { [top, bot] = [bot, top]; }
             }
 
             const cell = document.createElement('div');
@@ -23112,8 +23232,10 @@
         }
 
         // Cuadro de la edición sin repesca: 1º-16º, 2º-15º... según la tabla de hoy. 'orden_cruces' dice cómo se ordenan de arriba a abajo.
+        // Devuelve quiénes quedaron afuera y, cuando se definan, los puestos 1 a 4.
         function renderCruces(clasif) {
-            if (!CLASIFICAN || HAY_CUADRO || !HAY_GRUPOS || clasif.length < CLASIFICAN) return;
+            const estado = { eliminadas: new Set(), puestos: [] };
+            if (!CLASIFICAN || HAY_CUADRO || !HAY_GRUPOS || clasif.length < CLASIFICAN) return estado;
             const jugados = {}, pendientes = {};
             Object.entries(PARTIDOS_J).forEach(([j, ms]) => ms.forEach(m => {
                 (m.is_scheduled ? pendientes : jugados)[`${j}|${m.homeSel}|${m.awaySel}`] = true;
@@ -23122,6 +23244,7 @@
                 const k = `${c.jornada}|${c.local}|${c.visit}`;
                 return jugados[k] && !pendientes[k];
             });
+            if (terminada) clasif.slice(CLASIFICAN).forEach(t => estado.eliminadas.add(t.name));
             document.getElementById('cruces-titulo').textContent = terminada ? '🏆 Fase final - Cruces' : '🏆 Fase final - Cruces provisorios';
             document.getElementById('cruces-nota').textContent =
                 [terminada ? '' : 'Así quedaría si la liga terminara hoy.', FMT.nota_fase_final || ''].filter(Boolean).join(' ');
@@ -23140,18 +23263,22 @@
             ['cuartos', 'semis', 'final', null].forEach((siguiente, col) => {
                 const alto = 2 ** col, proxima = [];
                 const jugadas = ronda.map((x, i) => {
-                    const ll = crearLlave(x.fase, clasif, x.A, x.B, '', { esFinal: x.fase === 'final', mejorArriba: true, criterios: true });
+                    const ll = crearLlave(x.fase, clasif, x.A, x.B, '', { esFinal: x.fase === 'final', criterios: true });
                     if (siguiente) ll.el.classList.add(i % 2 ? 'sube' : 'baja');
                     if (col) ll.el.classList.add('llega');
                     ll.el.style.gridColumn = col + 1;
                     ll.el.style.gridRow = `${i * alto + 1} / span ${alto}`;
                     grid.appendChild(ll.el);
                     const label = { octavos: `Ganador ${x.nombre}`, cuartos: 'Ganador de cuartos', semis: 'Ganador de semifinal' }[x.fase];
+                    // El que pierde la semifinal sigue: le queda el 3er puesto.
+                    if (ll.loser && (x.fase === 'octavos' || x.fase === 'cuartos')) estado.eliminadas.add(ll.loser);
+                    if (x.fase === 'final' && ll.winner) [estado.puestos[0], estado.puestos[1]] = [ll.winner, ll.loser];
                     if (x.fase === 'semis') perdedores.push({ name: ll.loser, label: 'Perdedor de semifinal' });
                     return { name: ll.winner, label };
                 });
                 if (!siguiente && FMT.tercer_puesto) {
-                    const ter = crearLlave('final', clasif, perdedores[0], perdedores[1], '', { mejorArriba: true, criterios: true });
+                    const ter = crearLlave('final', clasif, perdedores[0], perdedores[1], '', { criterios: true });
+                    if (ter.winner) [estado.puestos[2], estado.puestos[3]] = [ter.winner, ter.loser];
                     ter.el.insertAdjacentHTML('afterbegin', '<div class="header-item" style="margin-bottom: 6px">3ER PUESTO</div>');
                     ter.el.style.gridColumn = 4;
                     ter.el.style.gridRow = '7 / span 2';
@@ -23161,6 +23288,7 @@
                 ronda = proxima;
             });
             document.getElementById('cruces-section').classList.remove('hidden');
+            return estado;
         }
 
         // ===================================================================
@@ -23384,7 +23512,9 @@
         const CHEVRON = cls => `<svg class="${cls} transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         const ETIQUETA_GRUPO = 'grupo px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 bg-slate-50';
 
-        function renderSelecciones(clasif) {
+        const ELIMINADAS_AL_FINAL = true;   // false: quedan en gris, pero en su lugar de la lista
+
+        function renderSelecciones(clasif, { eliminadas, puestos }) {
             const grid = document.getElementById('selecciones-grid');
             const totalClubes = SELECCIONES.reduce((n, s) => n + s.clubes.length, 0);
             let resumen = SELECCIONES.length ? `${SELECCIONES.length} selecciones · ${totalClubes} clubes${PLANTEL_FIJO ? ' convocados' : ''}` : 'Las selecciones se publican antes del inicio.';
@@ -23411,9 +23541,12 @@
             };
 
             const tarjeta = s => {
+                const fuera = eliminadas.has(s.nombre);          // en gris y plegada, como las que no participan
+                const abierta = PLANTEL_FIJO && !fuera;
+                const podio = ['podio-1', 'podio-2', 'podio-3'][puestos.indexOf(s.nombre)] || '';
                 const pos = HAY_GRUPOS ? rankOf(s.nombre, clasif) : null;
                 const t = clasif.find(x => x.name === s.nombre);
-                const badge = pos && pos < 900 ? `<span class="text-xs font-bold text-blue-800 bg-blue-50 rounded px-1.5 py-0.5" title="Posición en la clasificación">#${pos} · ${t.Pts} pts</span>` : '';
+                const badge = pos && pos < 900 ? `<span class="text-xs font-bold ${fuera ? 'text-gray-500 bg-slate-100' : 'text-blue-800 bg-blue-50'} rounded px-1.5 py-0.5" title="Posición en la clasificación">#${pos} · ${t.Pts} pts</span>` : '';
 
                 let chips = '', lista;
                 if (PLANTEL_FIJO) {
@@ -23437,18 +23570,18 @@
                 const detalle = s.dt ? `Seleccionador: ${esc(s.dt)}` : (PLANTEL_FIJO ? 'Seleccionador a confirmar' : `${s.clubes.length} clubes`);
 
                 return `
-                <div class="sel-card border border-gray-200 rounded-lg bg-white shadow-sm" data-sel="${esc(norm(s.nombre))}" data-abierta="${PLANTEL_FIJO ? 1 : 0}">
-                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="${PLANTEL_FIJO}">
+                <div class="sel-card ${fuera ? 'sel-off border border-dashed border-gray-300 bg-slate-50' : `border border-gray-200 bg-white shadow-sm ${podio}`} rounded-lg" data-grupo="${fuera ? 'eliminadas' : 'siguen'}" data-sel="${esc(norm(s.nombre))}" data-abierta="${abierta ? 1 : 0}">
+                    <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg" aria-expanded="${abierta}">
                         <span class="text-xl leading-none">${flagHtml(s.nombre) || '⚽'}</span>
                         <span class="flex-1 min-w-0">
-                            <span class="block font-semibold text-gray-800 truncate">${esc(s.nombre)}</span>
-                            <span class="block text-xs text-gray-500 truncate" title="${detalle}">${detalle}</span>
+                            <span class="block font-semibold ${fuera ? 'text-gray-500' : 'text-gray-800'} truncate">${esc(s.nombre)}</span>
+                            <span class="block text-xs ${fuera ? 'text-gray-400' : 'text-gray-500'} truncate" title="${detalle}">${detalle}</span>
                         </span>
                         ${badge}
-                        ${CHEVRON('arrow w-4 h-4 text-gray-400 ' + (PLANTEL_FIJO ? 'rotate-180' : ''))}
+                        ${CHEVRON('arrow w-4 h-4 text-gray-400 ' + (abierta ? 'rotate-180' : ''))}
                     </button>
                     ${chips}
-                    <ul class="club-list ${PLANTEL_FIJO ? '' : 'hidden max-h-80 overflow-y-auto'} border-t border-gray-100 text-sm divide-y divide-gray-50">
+                    <ul class="club-list ${abierta ? '' : 'hidden'} ${PLANTEL_FIJO ? '' : 'max-h-80 overflow-y-auto'} border-t border-gray-100 text-sm divide-y divide-gray-50">
                         ${lista || '<li class="px-3 py-2 text-gray-400">Plantel a confirmar</li>'}
                     </ul>
                 </div>`;
@@ -23456,7 +23589,7 @@
 
             // País que no participa: en gris, con sus clubes activos al abrirlo
             const tarjetaGris = s => `
-                <div class="sel-card sel-off border border-dashed border-gray-300 rounded-lg bg-slate-50" data-sel="${esc(norm(s.nombre))}" data-abierta="0">
+                <div class="sel-card sel-off border border-dashed border-gray-300 rounded-lg bg-slate-50" data-grupo="otras" data-sel="${esc(norm(s.nombre))}" data-abierta="0">
                     <button type="button" class="sel-toggle w-full flex items-center gap-3 p-3 text-left hover:bg-slate-100 rounded-lg" aria-expanded="false">
                         <span class="text-xl leading-none">${banderaHtml(s.bandera) || '⚽'}</span>
                         <span class="flex-1 min-w-0">
@@ -23470,8 +23603,13 @@
                     </ul>
                 </div>`;
 
-            grid.innerHTML = alfabetico(SELECCIONES).map(tarjeta).join('') +
-                (OTRAS.length ? `<div class="sel-divisor col-span-full mt-3 text-xs font-bold uppercase tracking-wider text-gray-400">No participan en esta edición</div>` + alfabetico(OTRAS).map(tarjetaGris).join('') : '');
+            // Primero las que siguen (con los puestos definidos, en ese orden) y después las eliminadas.
+            const grupo = (id, titulo, tarjetas) => tarjetas.length ? `<div class="sel-divisor col-span-full mt-3 text-xs font-bold uppercase tracking-wider text-gray-400" data-grupo="${id}">${titulo}</div>` + tarjetas.join('') : '';
+            const alFinal = s => ELIMINADAS_AL_FINAL && eliminadas.has(s.nombre);
+            const lugar = s => ELIMINADAS_AL_FINAL && puestos.includes(s.nombre) ? puestos.indexOf(s.nombre) : 9;
+            grid.innerHTML = alfabetico(SELECCIONES).filter(s => !alFinal(s)).sort((a, b) => lugar(a) - lugar(b)).map(tarjeta).join('') +
+                grupo('eliminadas', 'Eliminadas', alfabetico(SELECCIONES).filter(alFinal).map(tarjeta)) +
+                grupo('otras', 'No participan en esta edición', alfabetico(OTRAS).map(tarjetaGris));
 
             const buscador = document.getElementById('buscador');
             grid.querySelectorAll('.sel-toggle').forEach(btn => btn.addEventListener('click', () => {
@@ -23494,7 +23632,7 @@
 
         function filtrarSelecciones(texto) {
             const q = norm(texto);
-            let visibles = 0, grisesVisibles = 0;
+            let visibles = 0;
             document.querySelectorAll('#selecciones-grid .sel-card').forEach(card => {
                 const lista = card.querySelector('.club-list');
                 const btn = card.querySelector('.sel-toggle');
@@ -23517,10 +23655,10 @@
                 btn.querySelector('.arrow').classList.toggle('rotate-180', abrir);
                 // Los rótulos de grupo sobran cuando solo se listan coincidencias sueltas.
                 card.querySelectorAll('.grupo').forEach(g => g.classList.toggle('hidden', !!q && !selMatch));
-                if (mostrar) { visibles++; if (card.classList.contains('sel-off')) grisesVisibles++; }
+                if (mostrar) visibles++;
             });
-            const divisor = document.querySelector('#selecciones-grid .sel-divisor');
-            if (divisor) divisor.classList.toggle('hidden', grisesVisibles === 0);
+            document.querySelectorAll('#selecciones-grid .sel-divisor').forEach(d => d.classList.toggle('hidden',
+                !document.querySelector(`#selecciones-grid .sel-card[data-grupo="${d.dataset.grupo}"]:not(.hidden)`)));
             document.getElementById('busqueda-vacia').classList.toggle('hidden', visibles > 0);
         }
 
@@ -23688,11 +23826,11 @@
             renderCabecera(podio);
             renderEdiciones(DATA.ediciones);
             renderRelatos();
-            renderCruces(clasif);
+            const estado = renderCruces(clasif);
             renderClasificacion(clasif);
             renderResults();
             renderIlustrado();
-            renderSelecciones(clasif);
+            renderSelecciones(clasif, estado);
 
             // Durante la fase de grupos la tabla va primero; en eliminatorias, el cuadro.
             const enEliminatorias = HAY_CUADRO && (ULTIMA_JUGADA > J_GRUPOS || (PROXIMA && PROXIMA > J_GRUPOS));
