@@ -68,6 +68,10 @@
         #clasificacion-plegable > #classification-section { box-shadow: none; padding-top: 0; }
         #clasificacion-plegable > #classification-section > h2 { display: none; }
 
+        /* Calendario y resultados: dos columnas fijas si hay lugar, una si no. Al desplegar un cruce
+           solo bajan los que están debajo, en su misma columna. */
+        #match-results-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: 1rem; align-items: start; }
+
         /* --- BANDERAS --- */
         .flag { display: inline-block; width: 1.35em; height: 0.9em; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); vertical-align: -0.1em; flex-shrink: 0; }
 
@@ -130,7 +134,7 @@
             <summary class="flex items-center justify-between gap-3 px-6 py-4">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-gray-800">🎙️ Relatos</h2>
-                    <p class="text-sm text-gray-600 mt-1">Escuchá o leé los partidos sin ver antes el resultado</p>
+                    <p class="text-sm text-gray-600 mt-1">Escuchá o leé los partidos antes de ver el resultado</p>
                 </div>
                 <svg class="cruces-flecha transition-transform w-6 h-6 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </summary>
@@ -202,7 +206,7 @@
                     <button id="next-btn" onclick="changeJornada(-1)" class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-lg shadow hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0">Siguiente &rarr;</button>
                 </div>
 
-                <div id="match-results-list" class="columns-1 gap-4 md:columns-[20rem]">
+                <div id="match-results-list">
                     <p class="text-center text-gray-500">Cargando resultados...</p>
                 </div>
                 <p id="results-nota" class="hidden mt-1 text-xs text-gray-400 text-center">res.: resultado otorgado por resolución (el partido no se jugó)</p>
@@ -23277,7 +23281,7 @@
    "segundos": 229
   }
  ],
- "generado": "31/12/2026 11:55"
+ "generado": "31/12/2026 12:00"
 }</script>
     <script>
         // ===================================================================
@@ -23775,6 +23779,12 @@
         let sortedJornadas = [];
         let currentJornadaIndex = 0;
 
+        // Reparte los cruces en dos columnas, en orden: la primera mitad a la izquierda y el resto a la derecha.
+        const enDosColumnas = tarjetas => {
+            const mitad = Math.ceil(tarjetas.length / 2);
+            return [tarjetas.slice(0, mitad), tarjetas.slice(mitad)].filter(col => col.length).map(col => `<div class="min-w-0">${col.join('')}</div>`).join('');
+        };
+
         // opciones.fixture: la jornada como calendario (partidos de clubes sin resultados),
         // para la imagen 'calendario.png' que arma generar_imagenes.py.
         function renderResults(opciones = {}) {
@@ -23801,12 +23811,12 @@
                 h2.textContent = 'Calendario';
                 titleEl.textContent = jornadaConFecha(jNum) + (jNum === PROXIMA && !fixture ? ' (Próxima)' : '');
                 const diaPrincipal = diasJornada(jNum).slice(-1)[0];
-                list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
+                list.innerHTML = enDosColumnas(CALENDARIO.filter(c => c.jornada === jNum).map(c => `
                     <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
                         <div class="flex-1 min-w-0 text-left text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
                         <div class="w-16 shrink-0 text-center"><div class="text-sm font-extrabold uppercase text-blue-600">vs</div>${c.fecha && c.fecha !== diaPrincipal ? `<div class="text-[10px] text-gray-400 leading-tight">${formatoFecha(c.fecha) || esc(c.fecha)}</div>` : ''}</div>
                         <div class="flex-1 min-w-0 text-right text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
-                    </div>`).join('');
+                    </div>`));
                 return;
             }
             const isNext = matches.every(m => m.is_scheduled);
@@ -23821,7 +23831,7 @@
                 groups[k].ms.push(m);
             });
 
-            list.innerHTML = Object.values(groups).map(g => {
+            list.innerHTML = enDosColumnas(Object.values(groups).map(g => {
                 let wH = 0, wA = 0, gH = 0, gA = 0, pend = 0;
                 g.ms.forEach(m => {
                     if (m.is_scheduled) pend++;
@@ -23868,7 +23878,7 @@
                             </div>`).join('')}
                     </div>
                 </div>`;
-            }).join('');
+            }));
         }
 
         function changeJornada(d) {
