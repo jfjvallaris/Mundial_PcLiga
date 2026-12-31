@@ -64,6 +64,10 @@
         .cuadro .sube::after { top: 0; bottom: calc(50% - 1px); border-bottom: 2px solid #cbd5e0; }
         .cuadro .llega::before { content: ''; position: absolute; right: 100%; width: 14px; top: calc(50% - 1px); border-top: 2px solid #cbd5e0; }
 
+        /* Clasificación plegada (liga terminada): el título lo da la franja */
+        #clasificacion-plegable > #classification-section { box-shadow: none; padding-top: 0; }
+        #clasificacion-plegable > #classification-section > h2 { display: none; }
+
         /* --- BANDERAS --- */
         .flag { display: inline-block; width: 1.35em; height: 0.9em; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); vertical-align: -0.1em; flex-shrink: 0; }
 
@@ -189,7 +193,7 @@
                 </div>
             </section>
 
-            <section class="lg:col-span-3 bg-white p-6 rounded-xl shadow-2xl h-fit" id="results-section">
+            <section class="lg:col-span-3 bg-white p-4 sm:p-6 rounded-xl shadow-2xl h-fit" id="results-section">
                 <h2 id="results-title" class="text-2xl text-center font-bold mb-4 text-gray-800 border-b pb-2">Resultados</h2>
 
                 <div id="jornada-controls" class="flex justify-between items-center mb-4">
@@ -23273,7 +23277,7 @@
    "segundos": 229
   }
  ],
- "generado": "31/12/2026 11:47"
+ "generado": "31/12/2026 11:55"
 }</script>
     <script>
         // ===================================================================
@@ -23584,7 +23588,7 @@
         // Cuadro de la edición sin repesca: 1º-16º, 2º-15º... según la tabla de hoy. 'orden_cruces' dice cómo se ordenan de arriba a abajo.
         // Devuelve quiénes quedaron afuera y, cuando se definan, los puestos 1 a 4.
         function renderCruces(clasif) {
-            const estado = { eliminadas: new Set(), puestos: [] };
+            const estado = { terminada: false, eliminadas: new Set(), puestos: [] };
             if (!CLASIFICAN || HAY_CUADRO || !HAY_GRUPOS || clasif.length < CLASIFICAN) return estado;
             const jugados = {}, pendientes = {};
             Object.entries(PARTIDOS_J).forEach(([j, ms]) => ms.forEach(m => {
@@ -23594,6 +23598,7 @@
                 const k = `${c.jornada}|${c.local}|${c.visit}`;
                 return jugados[k] && !pendientes[k];
             });
+            estado.terminada = terminada;
             if (terminada) clasif.slice(CLASIFICAN).forEach(t => estado.eliminadas.add(t.name));
             document.getElementById('cruces-titulo').textContent = terminada ? '🏆 Fase final - Cruces' : '🏆 Fase final - Cruces provisorios';
             document.getElementById('cruces-nota').textContent =
@@ -23639,6 +23644,21 @@
             });
             document.getElementById('cruces-section').classList.remove('hidden');
             return estado;
+        }
+
+        // Con la liga terminada mandan los cruces: quedan abiertos, y la clasificación pasa a una franja
+        // plegada debajo. Los resultados ocupan todo el ancho que compartían con la tabla.
+        function priorizarCruces() {
+            const cruces = document.getElementById('cruces-section');
+            cruces.open = true;
+            const franja = document.createElement('details');
+            franja.id = 'clasificacion-plegable';
+            franja.className = 'plegable bg-white rounded-xl shadow-xl border border-gray-200 mb-8';
+            franja.innerHTML = '<summary class="flex items-center justify-between gap-3 px-6 py-4"><h2 class="text-xl sm:text-2xl font-bold text-gray-800">📊 Clasificación de la liga</h2></summary>';
+            franja.firstChild.append(cruces.querySelector('.cruces-flecha').cloneNode(true));
+            franja.append(document.getElementById('classification-section'));
+            cruces.after(franja);
+            document.getElementById('results-section').style.gridColumn = '1 / -1';
         }
 
         // ===================================================================
@@ -23783,9 +23803,9 @@
                 const diaPrincipal = diasJornada(jNum).slice(-1)[0];
                 list.innerHTML = CALENDARIO.filter(c => c.jornada === jNum).map(c => `
                     <div class="break-inside-avoid mb-3 border border-gray-200 rounded-lg shadow-sm bg-white px-4 py-3 flex items-center justify-between">
-                        <div class="flex-1 min-w-0 text-left text-base font-semibold text-gray-800 truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
+                        <div class="flex-1 min-w-0 text-left text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${flagHtml(c.local)} ${esc(c.local)}</div>
                         <div class="w-16 shrink-0 text-center"><div class="text-sm font-extrabold uppercase text-blue-600">vs</div>${c.fecha && c.fecha !== diaPrincipal ? `<div class="text-[10px] text-gray-400 leading-tight">${formatoFecha(c.fecha) || esc(c.fecha)}</div>` : ''}</div>
-                        <div class="flex-1 min-w-0 text-right text-base font-semibold text-gray-800 truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
+                        <div class="flex-1 min-w-0 text-right text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${esc(c.visit)} ${flagHtml(c.visit)}</div>
                     </div>`).join('');
                 return;
             }
@@ -23826,15 +23846,15 @@
 
                 return `
                 <div class="break-inside-avoid mb-4 border border-gray-200 rounded-lg overflow-hidden shadow-sm bg-white">
-                    <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
-                        <div class="flex-1 min-w-0 text-left text-base font-semibold text-gray-800 truncate">${flagHtml(g.h)} ${esc(g.h)}</div>
-                        <div class="w-28 shrink-0 text-center flex flex-col justify-center px-2">
+                    <div class="px-3 py-4 sm:p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex-1 min-w-0 text-left text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${flagHtml(g.h)} ${esc(g.h)}</div>
+                        <div class="w-16 sm:w-28 shrink-0 text-center flex flex-col justify-center sm:px-2">
                             <div class="text-xl font-extrabold uppercase ${color}">${head}</div>
                             <div class="text-[10px] text-gray-400 leading-tight mt-1">${sub}</div>
                         </div>
-                        <div class="flex-1 min-w-0 text-right text-base font-semibold text-gray-800 truncate">${esc(g.v)} ${flagHtml(g.v)}</div>
-                        <div class="ml-3 shrink-0">
-                            <svg class="w-5 h-5 text-gray-400 arrow transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div class="flex-1 min-w-0 text-right text-sm sm:text-base font-semibold text-gray-800 sm:truncate">${esc(g.v)} ${flagHtml(g.v)}</div>
+                        <div class="ml-1 sm:ml-3 shrink-0">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 arrow transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </div>
                     </div>
                     <div class="hidden bg-gray-50 border-t border-gray-100 p-2 space-y-2">
@@ -24183,6 +24203,7 @@
             renderEdiciones(DATA.ediciones);
             renderRelatos();
             const estado = renderCruces(clasif);
+            if (estado.terminada) priorizarCruces();
             renderClasificacion(clasif);
             renderResults();
             renderIlustrado();
